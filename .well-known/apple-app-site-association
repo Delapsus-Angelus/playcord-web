@@ -1,0 +1,21 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "UC3LVT87BU.app.playcord.ios"
+        ],
+        "components": [
+          {
+            "/": "/app",
+            "comment": "playcord.app/app opens PlayCord where it's installed (the App Store where it isn't)."
+          },
+          {
+            "/": "/app/*",
+            "comment": "And anything below it."
+          }
+        ]
+      }
+    ]
+  }
+}
