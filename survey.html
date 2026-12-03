@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2ClmKi/EO3ql+OTZqdWrJAqVpkA/kB5KSO4x4MQY3aY='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://fyswlovbnndgbipmpquv.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-r/L7Pg2GAOwRTQJxF/sbWBi7s3E4sMAumAdrJG+DPDM='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://fyswlovbnndgbipmpquv.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#141519">
 <title>How’s PlayCord going for you?</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -17,12 +17,12 @@
      answers with the account the invitation was sent to. Nothing is sent until "Send my answers" or "Don't ask me
      again" is pressed, so a mail program opening links to check them does nothing. -->
 <style>
-  :root { --page: #F5F5F2; --panel: #FFFFFF; --ink: #141519; --muted: #5B606B; --line: #E4E3DF; --gold: #F2B544; --gold-soft: #FBEBC7;
+  :root { --rate-bg: #141519; --page: #F5F5F2; --panel: #FFFFFF; --ink: #141519; --muted: #5B606B; --line: #E4E3DF; --gold: #F2B544; --gold-soft: #FBEBC7;
     --night: #141519; --night-ink: #F3F0EA; --night-muted: #A8ADB7; --problem: #B42318; --field: #F5F5F2;
     --display: "Avenir Next Condensed", "AvenirNextCondensed-Heavy", "Bahnschrift", "Roboto Condensed", "sans-serif-condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
     --body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page: #141519; --panel: #1C1E24; --ink: #F3F0EA; --muted: #A8ADB7; --line: #2C2F37; --gold-soft: #3A3122; --problem: #FF8A7A; --field: #141519; } }
-  :root[data-theme="dark"] { --page: #141519; --panel: #1C1E24; --ink: #F3F0EA; --muted: #A8ADB7; --line: #2C2F37; --gold-soft: #3A3122; --problem: #FF8A7A; --field: #141519; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --rate-bg: #22202E; --page: #141519; --panel: #1C1E24; --ink: #F3F0EA; --muted: #A8ADB7; --line: #2C2F37; --gold-soft: #3A3122; --problem: #FF8A7A; --field: #141519; } }
+  :root[data-theme="dark"] { --rate-bg: #22202E; --page: #141519; --panel: #1C1E24; --ink: #F3F0EA; --muted: #A8ADB7; --line: #2C2F37; --gold-soft: #3A3122; --problem: #FF8A7A; --field: #141519; }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 var(--body); }
@@ -65,10 +65,24 @@
   .done { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px 18px; }
   .done h2 { margin: 0 0 8px; font: 800 1.9rem/1 var(--display); font-stretch: condensed; }
   .done p { margin: 0; color: var(--muted); }
-  .review { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
-  .review p { margin: 0 0 12px; color: var(--ink); }
-  .review a { display: inline-flex; align-items: center; min-height: 48px; padding: 14px 22px; border-radius: 999px; background: var(--gold); color: #141519; font: 800 1.05rem/1 var(--display); font-stretch: condensed; text-decoration: none; }
-  .review a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  /* The App Store ask, after the answers (Phil, 11:29: "bolder and more vibrant, entice them"): the night of the header,
+     a record's grooves behind, gold stars and a big gold button. */
+  .review { position: relative; overflow: hidden; margin-top: 16px; padding: 24px 20px 22px; border-radius: 18px; color: var(--night-ink);
+    background: radial-gradient(circle at 112% -10%, transparent 0 34px, rgba(242,181,68,.18) 35px 37px, transparent 38px 54px, rgba(255,255,255,.06) 55px 56px, transparent 57px 76px, rgba(255,255,255,.05) 77px 78px, transparent 79px 100px, rgba(242,181,68,.12) 101px 103px, transparent 104px), var(--rate-bg); border: 1px solid rgba(242,181,68,.55); box-shadow: 0 10px 28px rgba(20,21,25,.18); }
+  .review .stars { display: flex; gap: 6px; margin: 0 0 14px; }
+  .review .stars svg { width: 30px; height: 30px; }
+  .review h3 { margin: 0 0 6px; font: 800 1.9rem/1 var(--display); font-stretch: condensed; color: #FFFFFF; }
+  .review p { margin: 0 0 18px; color: var(--night-muted); max-width: 36ch; }
+  .review a { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 15px 24px; border-radius: 999px; background: var(--gold); color: #141519;
+    font: 800 1.12rem/1 var(--display); font-stretch: condensed; text-decoration: none; box-shadow: 0 6px 18px rgba(242,181,68,.35); }
+  .review a svg { width: 18px; height: 18px; }
+  .review a:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .review .stars svg { animation: twinkle .5s ease-out both; }
+    .review .stars svg:nth-child(2) { animation-delay: .08s; } .review .stars svg:nth-child(3) { animation-delay: .16s; }
+    .review .stars svg:nth-child(4) { animation-delay: .24s; } .review .stars svg:nth-child(5) { animation-delay: .32s; }
+    @keyframes twinkle { from { opacity: 0; transform: scale(.6) rotate(-12deg); } to { opacity: 1; transform: none; } }
+  }
   footer { max-width: 600px; margin: 0 auto; padding: 0 16px 40px; font-size: 0.85rem; color: var(--muted); }
   footer a { color: var(--muted); }
   @media (prefers-reduced-motion: no-preference) { .opt label { transition: background-color .12s, border-color .12s; } }
@@ -94,6 +108,14 @@
     for (var k in attrs || {}) e.setAttribute(k, attrs[k]);
     if (text !== undefined) e.textContent = text;
     return e;
+  }
+  // A star, drawn (no picture to load).
+  function star(fill) {
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
+    var path = document.createElementNS(ns, 'path'); path.setAttribute('fill', fill);
+    path.setAttribute('d', 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z');
+    svg.appendChild(path); return svg;
   }
   function say(title, text) {
     main.textContent = '';
@@ -194,11 +216,16 @@
         say('Thank you', s.thanks);
         // An App Store rating, asked of everyone who sends their answers, whatever they said, and only once they have
         // (Phil, 3 December 2026, 10:57; his card: "Thank-you screen"). Never in the email.
-        var box = main.firstChild;
-        var r = el('div', { 'class': 'review' });
-        r.appendChild(el('p', {}, 'If PlayCord’s been useful, a rating or review on the App Store really helps others find it.'));
-        r.appendChild(el('a', { href: REVIEW, rel: 'noopener' }, 'Rate PlayCord on the App Store'));
-        box.appendChild(r);
+        var r = el('section', { 'class': 'review', 'aria-labelledby': 'rate-h' });
+        var stars = el('div', { 'class': 'stars', 'aria-hidden': 'true' });
+        for (var i = 0; i < 5; i++) stars.appendChild(star('#F2B544'));
+        r.appendChild(stars);
+        r.appendChild(el('h3', { id: 'rate-h' }, 'Enjoying PlayCord?'));
+        r.appendChild(el('p', {}, 'A rating on the App Store takes a few seconds, and it’s how other record lovers find us.'));
+        var a = el('a', { href: REVIEW, rel: 'noopener', 'aria-label': 'Rate PlayCord on the App Store' }, 'Rate on the App Store');
+        a.insertBefore(star('#141519'), a.firstChild);
+        r.appendChild(a);
+        main.appendChild(r);
       }, function () {
         go.disabled = false; stop.disabled = false; go.textContent = 'Send my answers';
         problem.textContent = 'PlayCord couldn’t be reached. Your answers are still here: try again in a minute.';
