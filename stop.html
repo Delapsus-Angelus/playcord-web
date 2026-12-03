@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LswXeYXq5pA+XIqCN4PFIPmHra2QU+2H/1oBTjKKkqU='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://fyswlovbnndgbipmpquv.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GYgTY3WKs4wmf9WO7dE8+v1CvGNlglXUYQlw6Pu4uec='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://fyswlovbnndgbipmpquv.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#141519">
 <title>Stop PlayCord’s emails</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!-- The stop link in PlayCord's emails to people getting a record from a gift list, and in its news (Phil, 28 October
-     2026, 18:24 and 18:41). It does nothing until the button is pressed, so a mail program opening links to check them
-     can't stop anyone's emails. -->
+     2026, 18:24 and 18:41); and in the playlist nudge (?what=nudge, 3 December 2026). It does nothing until the button is
+     pressed, so a mail program opening links to check them can't stop anyone's emails. -->
 <style>
   :root { --page: #F5F5F2; --panel: #FFFFFF; --ink: #141519; --muted: #5B606B; --line: #E4E3DF; --gold: #F2B544; --night: #141519; --night-ink: #F3F0EA;
     --display: "Avenir Next Condensed", "AvenirNextCondensed-Heavy", "Bahnschrift", "Roboto Condensed", "sans-serif-condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
@@ -52,9 +52,13 @@
   var API = 'https://fyswlovbnndgbipmpquv.supabase.co/functions/v1/api';
   var key = (location.hash || '').replace(/^#/, '');
   var news = /(^|[?&])what=news(&|$)/.test(location.search);
+  var nudge = /(^|[?&])what=nudge(&|$)/.test(location.search);
   var main = document.getElementById('main');
   var go = document.getElementById('go');
-  if (news) {
+  if (nudge) {
+    document.title = 'Stop these emails';
+    document.getElementById('what').textContent = 'PlayCord won’t send you emails like this again.';
+  } else if (news) {
     document.title = 'Stop PlayCord’s news';
     document.getElementById('h').textContent = 'Stop PlayCord’s news?';
     document.getElementById('what').textContent = 'You won’t be sent occasional emails about PlayCord any more.';
@@ -69,9 +73,12 @@
   go.addEventListener('click', async function () {
     go.disabled = true; go.textContent = 'Stopping…';
     try {
-      var res = await fetch(API + '/gift-email-stop', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: key, what: news ? 'news' : undefined }) });
+      var res = nudge
+        ? await fetch(API + '/nudge-stop', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: key }) })
+        : await fetch(API + '/gift-email-stop', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: key, what: news ? 'news' : undefined }) });
+      if (nudge && res.status === 404) { say('This link isn’t complete', 'Open the whole link from the email.'); return; }
       if (!res.ok) throw new Error();
-      say('Done', news ? 'No more news from PlayCord. It only starts again if you ask for it and confirm it from your email.' : 'PlayCord won’t email you about gifts again: your address is taken off every one it’s on.');
+      say('Done', nudge ? 'PlayCord won’t send you emails like this again.' : news ? 'No more news from PlayCord. It only starts again if you ask for it and confirm it from your email.' : 'PlayCord won’t email you about gifts again: your address is taken off every one it’s on.');
     } catch (e) {
       go.disabled = false; go.textContent = 'Stop them';
       var p = document.getElementById('what'); if (p) p.textContent = 'PlayCord couldn’t be reached. Try again in a minute.';
