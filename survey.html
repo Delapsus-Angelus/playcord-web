@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tnVeTWFZSrgDVfd6Sy6YKGZ21tK8f3+h0WfaHCX+H64='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://fyswlovbnndgbipmpquv.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2ClmKi/EO3ql+OTZqdWrJAqVpkA/kB5KSO4x4MQY3aY='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://fyswlovbnndgbipmpquv.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#141519">
 <title>How’s PlayCord going for you?</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -65,6 +65,10 @@
   .done { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px 18px; }
   .done h2 { margin: 0 0 8px; font: 800 1.9rem/1 var(--display); font-stretch: condensed; }
   .done p { margin: 0; color: var(--muted); }
+  .review { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .review p { margin: 0 0 12px; color: var(--ink); }
+  .review a { display: inline-flex; align-items: center; min-height: 48px; padding: 14px 22px; border-radius: 999px; background: var(--gold); color: #141519; font: 800 1.05rem/1 var(--display); font-stretch: condensed; text-decoration: none; }
+  .review a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
   footer { max-width: 600px; margin: 0 auto; padding: 0 16px 40px; font-size: 0.85rem; color: var(--muted); }
   footer a { color: var(--muted); }
   @media (prefers-reduced-motion: no-preference) { .opt label { transition: background-color .12s, border-color .12s; } }
@@ -81,6 +85,7 @@
   // Never inside another site's page, where a visitor could be tricked into tapping (as stop.html).
   if (window.top !== window.self) { document.documentElement.textContent = 'Open this page on its own, at playcord.app.'; return; }
   var API = 'https://fyswlovbnndgbipmpquv.supabase.co/functions/v1/api';
+  var REVIEW = 'https://apps.apple.com/gb/app/playcord-playlists-to-vinyl/id6834595034?action=write-review';
   var key = (location.hash || '').replace(/^#/, '');
   var main = document.getElementById('main');
   var lede = document.getElementById('lede');
@@ -187,6 +192,13 @@
       post('/survey-answer', { token: key, answers: answers }).then(function () {
         lede.textContent = '';
         say('Thank you', s.thanks);
+        // An App Store rating, asked of everyone who sends their answers, whatever they said, and only once they have
+        // (Phil, 3 December 2026, 10:57; his card: "Thank-you screen"). Never in the email.
+        var box = main.firstChild;
+        var r = el('div', { 'class': 'review' });
+        r.appendChild(el('p', {}, 'If PlayCord’s been useful, a rating or review on the App Store really helps others find it.'));
+        r.appendChild(el('a', { href: REVIEW, rel: 'noopener' }, 'Rate PlayCord on the App Store'));
+        box.appendChild(r);
       }, function () {
         go.disabled = false; stop.disabled = false; go.textContent = 'Send my answers';
         problem.textContent = 'PlayCord couldn’t be reached. Your answers are still here: try again in a minute.';
