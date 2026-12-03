@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tnVeTWFZSrgDVfd6Sy6YKGZ21tK8f3+h0WfaHCX+H64='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://fyswlovbnndgbipmpquv.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#141519">
+<title>How’s PlayCord going for you?</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- The survey PlayCord's team emails members (Phil, 3 December 2026: "Let's do a short survey for the users", his card:
+     a page on playcord.app, answers kept with the account, sent by PlayCord). The link carries the invitation's own key
+     after the #, so it never reaches the website's server; the questions come from PlayCord's server, which keeps the
+     answers with the account the invitation was sent to. Nothing is sent until "Send my answers" or "Don't ask me
+     again" is pressed, so a mail program opening links to check them does nothing. -->
+<style>
+  :root { --page: #F5F5F2; --panel: #FFFFFF; --ink: #141519; --muted: #5B606B; --line: #E4E3DF; --gold: #F2B544; --gold-soft: #FBEBC7;
+    --night: #141519; --night-ink: #F3F0EA; --night-muted: #A8ADB7; --problem: #B42318; --field: #F5F5F2;
+    --display: "Avenir Next Condensed", "AvenirNextCondensed-Heavy", "Bahnschrift", "Roboto Condensed", "sans-serif-condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    --body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page: #141519; --panel: #1C1E24; --ink: #F3F0EA; --muted: #A8ADB7; --line: #2C2F37; --gold-soft: #3A3122; --problem: #FF8A7A; --field: #141519; } }
+  :root[data-theme="dark"] { --page: #141519; --panel: #1C1E24; --ink: #F3F0EA; --muted: #A8ADB7; --line: #2C2F37; --gold-soft: #3A3122; --problem: #FF8A7A; --field: #141519; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 var(--body); }
+  header { background: var(--night); color: var(--night-ink); padding: 18px 16px 30px; padding-top: max(18px, env(safe-area-inset-top)); }
+  .head-in { max-width: 600px; margin: 0 auto; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; font: 800 1.05rem/1 var(--display); font-stretch: condensed; color: inherit; text-decoration: none; }
+  .brand svg { width: 26px; height: 26px; }
+  h1 { margin: 34px 0 10px; font: 800 clamp(2.2rem, 9vw, 3.2rem)/0.98 var(--display); font-stretch: condensed; }
+  .lede { margin: 0; color: var(--night-muted); max-width: 46ch; }
+  main { max-width: 600px; margin: 0 auto; padding: 24px 16px 48px; }
+  .q { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 20px; margin: 0 0 14px; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend, .q label.ask { display: block; padding: 0; margin: 0 0 12px; font-weight: 700; font-size: 1.04rem; line-height: 1.35; }
+  .n { display: inline-block; min-width: 1.6em; color: var(--muted); font-weight: 600; }
+  .opt { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opt label { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--field); cursor: pointer; font-size: 0.97rem; }
+  .opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .opt input:checked + span { font-weight: 700; }
+  .opt label:has(input:checked) { background: var(--gold-soft); border-color: var(--gold); }
+  .opt label:has(input:focus-visible) { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .scale { display: grid; grid-template-columns: repeat(var(--steps), minmax(0, 1fr)); gap: 6px; }
+  .scale label { justify-content: center; padding: 10px 0; border-radius: 10px; font-variant-numeric: tabular-nums; }
+  .ends { display: flex; justify-content: space-between; margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+  .also { margin-top: 10px; }
+  textarea { width: 100%; min-height: 96px; resize: vertical; font: inherit; color: var(--ink); background: var(--field); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+  textarea:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; }
+  .hint { margin: 6px 0 0; font-size: 0.85rem; color: var(--muted); }
+  .other { margin-top: 12px; }
+  .other[hidden] { display: none; }
+  .other label { display: block; margin: 0 0 6px; font-size: 0.92rem; color: var(--muted); }
+  .other input { width: 100%; min-height: 44px; font: inherit; color: var(--ink); background: var(--field); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .other input:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; }
+  .send { margin-top: 22px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  button { font: 800 1.08rem/1 var(--display); font-stretch: condensed; border: 0; border-radius: 999px; padding: 15px 26px; min-height: 48px; background: var(--gold); color: #141519; cursor: pointer; }
+  button.quiet { background: transparent; color: var(--muted); padding: 8px 0; min-height: 44px; font: 600 0.95rem/1.2 var(--body); text-decoration: underline; text-underline-offset: 3px; }
+  button:disabled { opacity: 0.6; cursor: default; }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .kept { margin: 18px 0 0; font-size: 0.88rem; color: var(--muted); }
+  .problem { color: var(--problem); margin: 0; }
+  .done { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px 18px; }
+  .done h2 { margin: 0 0 8px; font: 800 1.9rem/1 var(--display); font-stretch: condensed; }
+  .done p { margin: 0; color: var(--muted); }
+  footer { max-width: 600px; margin: 0 auto; padding: 0 16px 40px; font-size: 0.85rem; color: var(--muted); }
+  footer a { color: var(--muted); }
+  @media (prefers-reduced-motion: no-preference) { .opt label { transition: background-color .12s, border-color .12s; } }
+</style>
+</head>
+<body>
+<header><div class="head-in"><a class="brand" href="./"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="50" fill="#F7F5F0"/><circle cx="50" cy="50" r="38" fill="#0B0B0D"/><circle cx="50" cy="50" r="15" fill="#F2B544"/><circle cx="50" cy="50" r="3.4" fill="#0B0B0D"/></svg>PlayCord</a>
+  <h1 id="title">How’s PlayCord going for you?</h1>
+  <p class="lede" id="lede">Loading the questions…</p></div></header>
+<main id="main"></main>
+<script>
+(function () {
+  'use strict';
+  // Never inside another site's page, where a visitor could be tricked into tapping (as stop.html).
+  if (window.top !== window.self) { document.documentElement.textContent = 'Open this page on its own, at playcord.app.'; return; }
+  var API = 'https://fyswlovbnndgbipmpquv.supabase.co/functions/v1/api';
+  var key = (location.hash || '').replace(/^#/, '');
+  var main = document.getElementById('main');
+  var lede = document.getElementById('lede');
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    for (var k in attrs || {}) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function say(title, text) {
+    main.textContent = '';
+    var box = el('div', { 'class': 'done', role: 'status' });
+    box.appendChild(el('h2', {}, title)); box.appendChild(el('p', {}, text));
+    main.appendChild(box);
+  }
+  function post(path, body) {
+    return fetch(API + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw j; return j; }); });
+  }
+  if (!/^[A-Za-z0-9_-]{24,64}$/.test(key)) { lede.textContent = ''; say('This link isn’t complete', 'Open the whole link from the email.'); return; }
+
+  // Each question as the server sends it: a choice, a scale (with "didn’t get that far" where it has one), or words.
+  function question(q, i) {
+    var box = el('div', { 'class': 'q' });
+    var name = 'q-' + q.id;
+    if (q.kind === 'text') {
+      var lab = el('label', { 'class': 'ask', 'for': name });
+      lab.appendChild(el('span', { 'class': 'n' }, (i + 1) + '.')); lab.appendChild(document.createTextNode(' ' + q.text));
+      box.appendChild(lab);
+      var t = el('textarea', { id: name, name: name, maxlength: String(q.most || 1000) });
+      box.appendChild(t);
+      box.appendChild(el('p', { 'class': 'hint' }, 'Optional.'));
+      return box;
+    }
+    var fs = el('fieldset');
+    var lg = el('legend');
+    lg.appendChild(el('span', { 'class': 'n' }, (i + 1) + '.')); lg.appendChild(document.createTextNode(' ' + q.text));
+    fs.appendChild(lg);
+    var opts = el('div', { 'class': q.kind === 'scale' ? 'opt scale' : 'opt' });
+    var values = q.kind === 'scale' ? [] : q.options;
+    if (q.kind === 'scale') for (var v = q.from; v <= q.to; v++) values.push(String(v));
+    if (q.kind === 'scale') opts.style.setProperty('--steps', String(values.length));
+    values.forEach(function (v) {
+      var l = el('label'); var r = el('input', { type: 'radio', name: name, value: v });
+      l.appendChild(r); l.appendChild(el('span', {}, v)); opts.appendChild(l);
+    });
+    fs.appendChild(opts);
+    // "Somewhere else" (or any choice the server names as `other`): a short box to say what, shown once it's chosen.
+    if (q.other) {
+      var wrap = el('div', { 'class': 'other', hidden: '' });
+      var oid = name + '-other';
+      wrap.appendChild(el('label', { 'for': oid }, q.otherAsk || 'Tell us more'));
+      wrap.appendChild(el('input', { type: 'text', id: oid, maxlength: '100', autocomplete: 'off' }));
+      fs.appendChild(wrap);
+      opts.addEventListener('change', function () {
+        var c = opts.querySelector('input:checked');
+        var on = !!c && c.value === q.other;
+        wrap.hidden = !on;
+        if (on) wrap.querySelector('input').focus();
+      });
+    }
+    if (q.kind === 'scale') {
+      var ends = el('div', { 'class': 'ends', 'aria-hidden': 'true' });
+      ends.appendChild(el('span', {}, q.low)); ends.appendChild(el('span', {}, q.high));
+      fs.appendChild(ends);
+      if (q.skip) {
+        var also = el('div', { 'class': 'opt also' }); var l2 = el('label'); var r2 = el('input', { type: 'radio', name: name, value: q.skip });
+        l2.appendChild(r2); l2.appendChild(el('span', {}, q.skip)); also.appendChild(l2); fs.appendChild(also);
+      }
+    }
+    box.appendChild(fs);
+    return box;
+  }
+
+  function form(s) {
+    document.getElementById('title').textContent = s.title;
+    lede.textContent = s.intro;
+    main.textContent = '';
+    var f = el('form', { novalidate: '' });
+    s.questions.forEach(function (q, i) { f.appendChild(question(q, i)); });
+    var send = el('div', { 'class': 'send' });
+    var problem = el('p', { 'class': 'problem', role: 'alert' });
+    var go = el('button', { type: 'submit' }, 'Send my answers');
+    var stop = el('button', { type: 'button', 'class': 'quiet' }, 'Don’t ask me again');
+    send.appendChild(problem); send.appendChild(go); send.appendChild(stop);
+    // What happens to the answers, read before they're sent.
+    f.appendChild(el('p', { 'class': 'kept' }, s.kept));
+    f.appendChild(send);
+    main.appendChild(f);
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var answers = {};
+      s.questions.forEach(function (q) {
+        if (q.kind === 'text') { var t = f.querySelector('#q-' + q.id); if (t && t.value.trim()) answers[q.id] = t.value.trim(); }
+        else {
+          var c = f.querySelector('input[name="q-' + q.id + '"]:checked');
+          if (c) answers[q.id] = c.value;
+          var o = f.querySelector('#q-' + q.id + '-other');
+          if (c && q.other && c.value === q.other && o && o.value.trim()) answers[q.id + 'Other'] = o.value.trim();
+        }
+      });
+      if (!Object.keys(answers).length) { problem.textContent = 'Answer at least one question, or skip the survey: nothing’s sent until you do.'; return; }
+      go.disabled = true; stop.disabled = true; go.textContent = 'Sending…'; problem.textContent = '';
+      post('/survey-answer', { token: key, answers: answers }).then(function () {
+        lede.textContent = '';
+        say('Thank you', s.thanks);
+      }, function () {
+        go.disabled = false; stop.disabled = false; go.textContent = 'Send my answers';
+        problem.textContent = 'PlayCord couldn’t be reached. Your answers are still here: try again in a minute.';
+      });
+    });
+    stop.addEventListener('click', function () {
+      go.disabled = true; stop.disabled = true;
+      post('/survey-stop', { token: key }).then(function () {
+        lede.textContent = '';
+        say('We won’t ask again', 'PlayCord won’t send you surveys like this one. Nothing else changes.');
+      }, function () {
+        go.disabled = false; stop.disabled = false;
+        problem.textContent = 'PlayCord couldn’t be reached. Try again in a minute.';
+      });
+    });
+  }
+
+  // The email's foot ("Don't ask me again", ?stop=1): asked once more on the page, so a mail program opening the link
+  // to check it stops nothing.
+  if (/(^|[?&])stop=1(&|$)/.test(location.search)) {
+    document.title = 'Stop PlayCord’s surveys';
+    document.getElementById('title').textContent = 'Stop PlayCord’s surveys?';
+    lede.textContent = 'PlayCord won’t send you surveys like this one again. Nothing else changes.';
+    var b = el('button', { type: 'button' }, 'Don’t ask me again');
+    var why = el('p', { 'class': 'problem', role: 'alert' });
+    main.appendChild(b); main.appendChild(why);
+    b.addEventListener('click', function () {
+      b.disabled = true; b.textContent = 'Stopping…';
+      post('/survey-stop', { token: key }).then(function () {
+        lede.textContent = '';
+        say('We won’t ask again', 'PlayCord won’t send you surveys like this one. Nothing else changes.');
+      }, function (e) {
+        b.disabled = false; b.textContent = 'Don’t ask me again';
+        why.textContent = e && e.error === 'unknown' ? 'This link isn’t recognised. Open the whole link from the email.' : 'PlayCord couldn’t be reached. Try again in a minute.';
+      });
+    });
+    return;
+  }
+  post('/survey-view', { token: key }).then(function (s) {
+    if (s.answered) { lede.textContent = ''; say('Already answered', 'Thanks: your answers reached PlayCord.'); return; }
+    if (s.stopped) { lede.textContent = ''; say('We won’t ask again', 'You asked PlayCord not to send you surveys like this one.'); return; }
+    form(s);
+  }, function (e) {
+    lede.textContent = '';
+    if (e && e.error === 'gone') say('This survey has closed', 'Thanks all the same.');
+    else if (e && e.error === 'unknown') say('This link isn’t recognised', 'Open the whole link from the email. If it still doesn’t work, the survey may have been for another account.');
+    else say('PlayCord couldn’t be reached', 'Try again in a minute.');
+  });
+})();
+</script>
+<footer><a href="support.html">Support</a> · <a href="privacy.html">Privacy policy</a></footer>
+</body>
+</html>
