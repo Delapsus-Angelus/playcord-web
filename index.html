@@ -52,6 +52,10 @@
   .get { justify-self: start; display: grid; gap: 10px; }
   .store { justify-self: start; display: inline-block; line-height: 0; }
   .store img { display: block; height: 54px; width: auto; }
+  .get { grid-auto-flow: column; align-items: center; gap: 14px; }
+  .free { margin: 0; font: 800 1.45rem/1.1 var(--display); font-stretch: condensed; color: var(--gold); }
+  .always { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 18px; }
+  .always h2 { margin: 0; font: 800 1.35rem/1.15 var(--display); font-stretch: condensed; }
   .price { margin: 0; color: var(--muted, #B9B5AC); font-size: 0.95rem; }
   /* The stage: drawn by the script below at the width it has. */
   .stage { position: relative; }
@@ -115,12 +119,22 @@
       <div id="stage-narrow"></div>
       <ul class="reasons">
         <li>Know which albums hold the songs you love, not just the hits.</li>
-        <li>Prices from shops that deliver to you, checked for you.</li>
+        <li>For members: prices from shops that deliver to you, checked for you.</li>
         <li>Games, rankings and friends to see your music in a new way.</li>
       </ul>
       <div class="get">
         <a class="store" href="https://apps.apple.com/gb/app/playcord-playlists-to-vinyl/id6834595034?pt=129799431&amp;ct=web-home&amp;mt=8" aria-label="Download PlayCord on the App Store"><img src="app-store-badge.svg" alt="Download on the App Store" width="162" height="54"></a>
-        <p class="price">On the UK App Store for iPhone and iPad. Free to download. Launch price for membership: £3.99 a month or £24.99 a year, yours for as long as you stay a member.</p>
+        <p class="free">Free to download</p>
+      </div>
+      <div class="always">
+        <h2>Free, always</h2>
+        <ul class="reasons">
+          <li>Your whole collection, every record, pressing and grade.</li>
+          <li>A plan for what to buy this month and next, from the songs you play.</li>
+          <li>Your scores and every play.</li>
+          <li>The Greatest, games, friends and album boards.</li>
+        </ul>
+        <p class="price">On the UK App Store for iPhone and iPad. Launch price for membership: £3.99 a month or £24.99 a year, yours for as long as you stay a member.</p>
       </div>
     </div>
     <div id="stage-wide"></div>
