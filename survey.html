@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-r/L7Pg2GAOwRTQJxF/sbWBi7s3E4sMAumAdrJG+DPDM='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://fyswlovbnndgbipmpquv.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2nvPb75NuRSsJbBsOcmB2PAQ7We/mooWX1UsTtJ17tw='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://fyswlovbnndgbipmpquv.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#141519">
 <title>How’s PlayCord going for you?</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -43,6 +43,7 @@
   .opt input:checked + span { font-weight: 700; }
   .opt label:has(input:checked) { background: var(--gold-soft); border-color: var(--gold); }
   .opt label:has(input:focus-visible) { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .opt label:has(input:disabled) { opacity: .45; cursor: default; }
   .scale { display: grid; grid-template-columns: repeat(var(--steps), minmax(0, 1fr)); gap: 6px; }
   .scale label { justify-content: center; padding: 10px 0; border-radius: 10px; font-variant-numeric: tabular-nums; }
   .ends { display: flex; justify-content: space-between; margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
@@ -150,9 +151,15 @@
     var values = q.kind === 'scale' ? [] : q.options;
     if (q.kind === 'scale') for (var v = q.from; v <= q.to; v++) values.push(String(v));
     if (q.kind === 'scale') opts.style.setProperty('--steps', String(values.length));
+    // Up to `pick` of them (the server names it): tick boxes, the rest unavailable once that many are ticked.
+    var many = q.kind === 'choice' && q.pick > 1;
     values.forEach(function (v) {
-      var l = el('label'); var r = el('input', { type: 'radio', name: name, value: v });
+      var l = el('label'); var r = el('input', { type: many ? 'checkbox' : 'radio', name: name, value: v });
       l.appendChild(r); l.appendChild(el('span', {}, v)); opts.appendChild(l);
+    });
+    if (many) opts.addEventListener('change', function () {
+      var boxes = opts.querySelectorAll('input'); var n = opts.querySelectorAll('input:checked').length;
+      for (var b = 0; b < boxes.length; b++) if (!boxes[b].checked) boxes[b].disabled = n >= q.pick;
     });
     fs.appendChild(opts);
     // "Somewhere else" (or any choice the server names as `other`): a short box to say what, shown once it's chosen.
@@ -202,6 +209,11 @@
       var answers = {};
       s.questions.forEach(function (q) {
         if (q.kind === 'text') { var t = f.querySelector('#q-' + q.id); if (t && t.value.trim()) answers[q.id] = t.value.trim(); }
+        else if (q.kind === 'choice' && q.pick > 1) {
+          var ticked = f.querySelectorAll('input[name="q-' + q.id + '"]:checked'); var got = [];
+          for (var k = 0; k < ticked.length && got.length < q.pick; k++) got.push(ticked[k].value);
+          if (got.length) answers[q.id] = got;
+        }
         else {
           var c = f.querySelector('input[name="q-' + q.id + '"]:checked');
           if (c) answers[q.id] = c.value;
