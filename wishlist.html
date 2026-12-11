@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yDq+XdPEw6nndLtuuILwjq9S9NqMrv//zx+PWTOYZnw='; style-src 'unsafe-inline'; img-src 'self' data: https://coverartarchive.org https://archive.org https://*.archive.org https://fyswlovbnndgbipmpquv.supabase.co/storage/v1/object/public/covers/; connect-src https://fyswlovbnndgbipmpquv.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zbFfq666LSra3Z7IjfNyYafagSixguekKFCREtQiAJg='; style-src 'unsafe-inline'; img-src 'self' data: https://coverartarchive.org https://archive.org https://*.archive.org https://fyswlovbnndgbipmpquv.supabase.co/storage/v1/object/public/covers/; connect-src https://fyswlovbnndgbipmpquv.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#141519">
 <title>A gift list on PlayCord</title>
 <meta name="description" content="Records they’d love, each with the best price PlayCord has found. Tap “I’m getting this” so nobody buys the same one twice.">
@@ -203,12 +203,25 @@
   // what became of each one's email. Nobody's name or email is remembered, so a shared iPad never hands one giver's
   // details to the next.
   function store(name) { return 'playcord.gift.' + name + '.' + token; }
-  function read(name, empty) { try { var v = JSON.parse(localStorage.getItem(store(name)) || 'null'); return v && typeof v === 'object' ? v : empty; } catch (e) { return empty; } }
-  function write(name, v) { try { localStorage.setItem(store(name), JSON.stringify(v)); } catch (e) { /* this device only, fine without */ } }
+  // Where the browser won't keep anything (a private window, site data blocked, storage full), what this page was told
+  // is held for as long as it's open, list by list: a record just claimed, or one opened from its email, was drawn as
+  // someone else's and lost its Undo (the code review of 11 December 2026, W1). The server still decides every undo.
+  var held = {}, unkept = {};
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function read(name, empty) {
+    var at = store(name);
+    if (!unkept[at]) { try { var v = JSON.parse(localStorage.getItem(at) || 'null'); if (v && typeof v === 'object') return v; } catch (e) { /* what's held, below */ } }
+    return has(held, at) ? held[at] : empty;
+  }
+  function write(name, v) {
+    var at = store(name);
+    held[at] = v;
+    try { localStorage.setItem(at, JSON.stringify(v)); unkept[at] = false; } catch (e) { unkept[at] = true; /* this device only: held while the page is open */ }
+  }
   function claims() { return read('claims', {}); }
   // Claims from before claim secrets: kept as they were, so their Undo still shows.
   function oldMine() { try { var v = JSON.parse(localStorage.getItem('playcord.christmas.mine.' + token) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
-  function isMine(key) { return Object.prototype.hasOwnProperty.call(claims(), key) || oldMine().indexOf(key) >= 0; }
+  function isMine(key) { return has(claims(), key) || oldMine().indexOf(key) >= 0; }
 
   function el(tag, attrs, kids) {
     var n = document.createElement(tag);
