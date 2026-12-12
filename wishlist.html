@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/ZUXIxgi1KpqY+3hnzaTTLX89+7nyORNI177DjW1HlM='; style-src 'unsafe-inline'; img-src 'self' data: https://coverartarchive.org https://archive.org https://*.archive.org https://fyswlovbnndgbipmpquv.supabase.co/storage/v1/object/public/covers/; connect-src https://fyswlovbnndgbipmpquv.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tARuS94zmSgXAeuMCROX6z/X0ffbQ95Ad1s5S7tDElY='; style-src 'unsafe-inline'; img-src 'self' data: https://coverartarchive.org https://archive.org https://*.archive.org https://fyswlovbnndgbipmpquv.supabase.co/storage/v1/object/public/covers/; connect-src https://fyswlovbnndgbipmpquv.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#141519">
 <title>A gift list on PlayCord</title>
 <meta name="description" content="Records they’d love, with the best price PlayCord has found for each, where it has one. Tap “I’m getting this” so nobody buys the same one twice.">
@@ -224,6 +224,16 @@
   function claims(t) { return read('claims', {}, t); }
   // Claims from before claim secrets: kept as they were, so their Undo still shows.
   function oldMine() { try { var v = JSON.parse(localStorage.getItem('playcord.christmas.mine.' + token) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  // A claim found not to be theirs any more (W03, below): let go, a claim from before secrets too.
+  function letGo(keys, t) {
+    var c = claims(t), sent = read('sent', {}, t);
+    keys.forEach(function (k) { delete c[k]; delete sent[k]; });
+    write('claims', c, t); write('sent', sent, t);
+    try {
+      var at = 'playcord.christmas.mine.' + t, old = JSON.parse(localStorage.getItem(at) || '[]');
+      if (Array.isArray(old) && old.some(function (k) { return keys.indexOf(k) >= 0; })) localStorage.setItem(at, JSON.stringify(old.filter(function (k) { return keys.indexOf(k) < 0; })));
+    } catch (e) { /* nothing kept to let go */ }
+  }
   function isMine(key) { return has(claims(), key) || oldMine().indexOf(key) >= 0; }
 
   function el(tag, attrs, kids) {
@@ -291,6 +301,19 @@
     try {
       var got = await call('wishlist-view', u ? { token: t, claim: u } : { token: t });
       if (v !== visit) return;
+      // Each record taken that this browser has a claim on, asked about with its claim's secret: the server's word on
+      // whose it is now. One undone elsewhere (from the giver's email, say) and taken by someone else since isn't drawn
+      // as theirs, and its claim is let go (Floyd's independent review of 12 December 2026, W03). Not answered: as it
+      // was. A claim from before secrets can't be asked about: a refused Undo lets it go (take).
+      var c0 = claims(t), takenNow = {};
+      (got.taken || []).forEach(function (x) { takenNow[x.key] = true; });
+      var asks = Object.keys(c0).filter(function (k) { return c0[k] && takenNow[k] && !(u && got.yours === k); }).slice(0, 20);
+      if (asks.length) {
+        var still = await Promise.all(asks.map(function (k) { return call('wishlist-view', { token: t, claim: c0[k] }).then(function (x) { return x.yours === k; }, function () { return true; }); }));
+        if (v !== visit) return;
+        var gone = asks.filter(function (k, i) { return !still[i]; });
+        if (gone.length) letGo(gone, t);
+      }
       state = got;
       // From a giver's email: their claim is theirs here too, so its Undo shows.
       if (u && state.yours) { var c = claims(t); c[state.yours] = u; write('claims', c, t); }
@@ -337,7 +360,9 @@
     } catch (e) {
       if (v !== visit) return;
       problem = { key: key, text: e.message };
-      if (e.status === 409 || e.status === 404) { try { var fresh = await call('wishlist-view', { token: t }); if (v === visit) state = fresh; } catch (e2) { /* keep what's shown */ } }
+      // Undo refused: not theirs any more (undone elsewhere, and taken by someone else since), so let go (W03).
+      if (undo && e.status === 403) letGo([key], t);
+      if (e.status === 409 || e.status === 404 || (undo && e.status === 403)) { try { var fresh = await call('wishlist-view', { token: t }); if (v === visit) state = fresh; } catch (e2) { /* keep what's shown */ } }
       if (v !== visit) return;
     }
     busy = false;
