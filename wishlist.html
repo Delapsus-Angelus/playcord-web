@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-C7dRI+jQq0ff0vtyRDQjG4X21a3OYTYs/iUkS6gdJWA='; style-src 'unsafe-inline'; img-src 'self' data: https://coverartarchive.org https://archive.org https://*.archive.org https://fyswlovbnndgbipmpquv.supabase.co/storage/v1/object/public/covers/; connect-src https://fyswlovbnndgbipmpquv.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/ZUXIxgi1KpqY+3hnzaTTLX89+7nyORNI177DjW1HlM='; style-src 'unsafe-inline'; img-src 'self' data: https://coverartarchive.org https://archive.org https://*.archive.org https://fyswlovbnndgbipmpquv.supabase.co/storage/v1/object/public/covers/; connect-src https://fyswlovbnndgbipmpquv.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#141519">
 <title>A gift list on PlayCord</title>
 <meta name="description" content="Records they’d love, with the best price PlayCord has found for each, where it has one. Tap “I’m getting this” so nobody buys the same one twice.">
@@ -188,6 +188,9 @@
   var asking = null;          // the record whose "who" form is open
   var busy = false;
   var drafts = {};            // what a giver typed for each record, put back when the form is drawn again (an error, a check)
+  // Each list opened in this tab, counted: an answer for one opened before (a claim, an Undo, the list itself) is kept
+  // for its own list and never drawn over the one open now (Floyd's independent review of 12 December 2026, W02).
+  var visit = 0;
 
   // The occasions a list can be for, as PlayCord's app names them (engine/src/wishlist.ts OCCASIONS).
   var OCCASIONS = {
@@ -202,23 +205,23 @@
   // On this device only, for this list: the claims this browser made (each record's claim secret, which Undo needs), and
   // what became of each one's email. Nobody's name or email is remembered, so a shared iPad never hands one giver's
   // details to the next.
-  function store(name) { return 'playcord.gift.' + name + '.' + token; }
+  function store(name, t) { return 'playcord.gift.' + name + '.' + (t === undefined ? token : t); }
   // Where the browser won't keep anything (a private window, site data blocked, storage full), what this page was told
   // is held for as long as it's open, list by list: a record just claimed, or one opened from its email, was drawn as
   // someone else's and lost its Undo (the code review of 11 December 2026, W1). The server still decides every undo.
   var held = {}, unkept = {};
   function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
-  function read(name, empty) {
-    var at = store(name);
+  function read(name, empty, t) {
+    var at = store(name, t);
     if (!unkept[at]) { try { var v = JSON.parse(localStorage.getItem(at) || 'null'); if (v && typeof v === 'object') return v; } catch (e) { /* what's held, below */ } }
     return has(held, at) ? held[at] : empty;
   }
-  function write(name, v) {
-    var at = store(name);
+  function write(name, v, t) {
+    var at = store(name, t);
     held[at] = v;
     try { localStorage.setItem(at, JSON.stringify(v)); unkept[at] = false; } catch (e) { unkept[at] = true; /* this device only: held while the page is open */ }
   }
-  function claims() { return read('claims', {}); }
+  function claims(t) { return read('claims', {}, t); }
   // Claims from before claim secrets: kept as they were, so their Undo still shows.
   function oldMine() { try { var v = JSON.parse(localStorage.getItem('playcord.christmas.mine.' + token) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
   function isMine(key) { return has(claims(), key) || oldMine().indexOf(key) >= 0; }
@@ -284,13 +287,16 @@
 
   async function load() {
     if (!/^[A-Za-z0-9_-]{16,64}$/.test(token)) { show('This link isn’t complete. Ask for it again, and open the whole link.'); return; }
+    var v = visit, t = token, u = undoClaim;
     try {
-      state = await call('wishlist-view', undoClaim ? { token: token, claim: undoClaim } : { token: token });
+      var got = await call('wishlist-view', u ? { token: t, claim: u } : { token: t });
+      if (v !== visit) return;
+      state = got;
       // From a giver's email: their claim is theirs here too, so its Undo shows.
-      if (undoClaim && state.yours) { var c = claims(); c[state.yours] = undoClaim; write('claims', c); }
+      if (u && state.yours) { var c = claims(t); c[state.yours] = u; write('claims', c, t); }
       render();
-      if (undoClaim && state.yours) { var row = document.getElementById('rec-' + encodeURIComponent(state.yours)); if (row) row.scrollIntoView({ block: 'center' }); }
-    } catch (e) { show(e.message); }
+      if (u && state.yours) { var row = document.getElementById('rec-' + encodeURIComponent(state.yours)); if (row) row.scrollIntoView({ block: 'center' }); }
+    } catch (e) { if (v === visit) show(e.message); }
   }
 
   // What happened to their email, said the same way whatever the reason it didn't go, so the page says nothing about
@@ -307,26 +313,32 @@
 
   async function take(key, by, undo, email, news) {
     if (busy) return;
+    // The list it's for, and this opening of it (W02): whatever's open by the time it's answered.
+    var v = visit, t = token;
     busy = true; render();
     var problem = null;
     try {
-      var c = claims();
       var answer = await call('wishlist-take', undo
-        ? { token: token, key: key, undo: true, claim: c[key] || undefined }
-        : { token: token, key: key, by: by || undefined, email: email || undefined, news: !!news });
-      state = answer;
-      var sent = read('sent', {});
+        ? { token: t, key: key, undo: true, claim: claims(t)[key] || undefined }
+        : { token: t, key: key, by: by || undefined, email: email || undefined, news: !!news });
+      // Kept for its own list, so its Undo is there when that list is open, whichever is open now.
+      var c = claims(t), sent = read('sent', {}, t);
       if (undo) { delete c[key]; delete sent[key]; }
       else {
         c[key] = answer.claim || '';
         if (email && answer.emailed !== undefined) sent[key] = answer.emailed ? (answer.maybe ? 'maybe' : 'yes') : (answer.reminder ? 'later' : 'no');
       }
-      write('claims', c); write('sent', sent);
+      write('claims', c, t); write('sent', sent, t);
+      // Another list opened since, or this one opened again: drawn as it was read then, with what's kept now.
+      if (v !== visit) { if (t === token && state) render(); return; }
+      state = answer;
       asking = null;
       delete drafts[key];
     } catch (e) {
+      if (v !== visit) return;
       problem = { key: key, text: e.message };
-      if (e.status === 409 || e.status === 404) { try { state = await call('wishlist-view', { token: token }); } catch (e2) { /* keep what's shown */ } }
+      if (e.status === 409 || e.status === 404) { try { var fresh = await call('wishlist-view', { token: t }); if (v === visit) state = fresh; } catch (e2) { /* keep what's shown */ } }
+      if (v !== visit) return;
     }
     busy = false;
     render(problem);
@@ -428,7 +440,14 @@
     app.appendChild(el('p', { class: 'note', text: 'The list keeps itself up to date: records ' + (who || 'they') + ' buy' + (who ? 's' : '') + ' come off it. Saying you’re getting one doesn’t buy it: use the shop’s link, or any shop you like.' }));
   }
 
-  window.addEventListener('hashchange', function () { readHash(); load(); });
+  // Another list opened in this tab (or the same one again): it starts as the page does, nothing carried over from the
+  // last, a form open or what was typed in it, a tick, an answer on its way or the page drawn (Floyd's independent review
+  // of 12 December 2026, W01 and W02; what was typed is in memory alone, for the list it was typed on).
+  window.addEventListener('hashchange', function () {
+    visit += 1; asking = null; drafts = {}; busy = false; state = null;
+    app.textContent = '';
+    readHash(); load();
+  });
   load();
 })();
 </script>
