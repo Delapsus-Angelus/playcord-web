@@ -16,4 +16,4 @@ from PlayCord's server by the secret after the `#` in its link, which never reac
   written by the PlayCord repository's `scripts/web-pages.ts` (`npx tsx scripts/web-pages.ts ../playcord-web`), so
   change them there, not here.
 - `csp.py`: adds each page's Content-Security-Policy. Run `python3 csp.py .` after changing any page's script.
-- `CNAME` (the playcord.app domain) and `robots.txt` (only link-preview bots may read the pages).
+- `CNAME` (the playcord.app domain) and `robots.txt` (link-preview bots may read the pages; search engines the home page alone).

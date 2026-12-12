@@ -1,4 +1,5 @@
-# Link previews may read the pages (the preview card and its picture); nothing else is wanted in search results.
+# Link previews may read the pages (the preview card and its picture). Search engines may list the home page alone
+# (Phil, 12 December 2026: "Homepage only"); gift lists, invites and every other page stay out.
 User-agent: Twitterbot
 Allow: /
 
@@ -12,4 +13,5 @@ User-agent: LinkedInBot
 Allow: /
 
 User-agent: *
+Allow: /$
 Disallow: /
