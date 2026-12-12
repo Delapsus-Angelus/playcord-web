@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zbFfq666LSra3Z7IjfNyYafagSixguekKFCREtQiAJg='; style-src 'unsafe-inline'; img-src 'self' data: https://coverartarchive.org https://archive.org https://*.archive.org https://fyswlovbnndgbipmpquv.supabase.co/storage/v1/object/public/covers/; connect-src https://fyswlovbnndgbipmpquv.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-C7dRI+jQq0ff0vtyRDQjG4X21a3OYTYs/iUkS6gdJWA='; style-src 'unsafe-inline'; img-src 'self' data: https://coverartarchive.org https://archive.org https://*.archive.org https://fyswlovbnndgbipmpquv.supabase.co/storage/v1/object/public/covers/; connect-src https://fyswlovbnndgbipmpquv.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#141519">
 <title>A gift list on PlayCord</title>
-<meta name="description" content="Records they’d love, each with the best price PlayCord has found. Tap “I’m getting this” so nobody buys the same one twice.">
+<meta name="description" content="Records they’d love, with the best price PlayCord has found for each, where it has one. Tap “I’m getting this” so nobody buys the same one twice.">
 <!-- What Messages, WhatsApp and the rest show for the link (Phil, 28 October 2026, 18:24: "look at the top of the
      message to their friends and family, looks like coding text. Needs to be improved and logo embedded"). The same
      for every list: the page itself fills in whose it is. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PlayCord">
 <meta property="og:title" content="A gift list on PlayCord">
-<meta property="og:description" content="Records they’d love, each with the best price PlayCord has found. Tap “I’m getting this” so nobody buys the same one twice.">
+<meta property="og:description" content="Records they’d love, with the best price PlayCord has found for each, where it has one. Tap “I’m getting this” so nobody buys the same one twice.">
 <meta property="og:url" content="https://playcord.app/wishlist.html">
 <meta property="og:image" content="https://playcord.app/og-gift-list.png">
 <meta property="og:image:width" content="1200">
@@ -131,7 +131,7 @@
     <h1 id="heading">A gift list</h1>
     <p class="when" id="when" hidden></p>
     <div class="foot">
-      <p class="lede" id="lede">Records from PlayCord, each with the best price it has found.</p>
+      <p class="lede" id="lede">Records from PlayCord, with the best price it has found for each, where it has one.</p>
       <div class="disc" aria-hidden="true">
     <svg viewBox="0 0 100 100" focusable="false">
       <defs>
@@ -248,6 +248,19 @@
     if (isNaN(d.getTime())) return '';
     return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
   }
+  // A reminder goes only for a gift said before the week leading to the day (engine giftemails.ts remindOn: said before the
+  // day less 7 days, by the UK day), so it's promised only then (the code review of 11 December 2026, W2; Phil's card,
+  // 12 December 2026: "Approve all").
+  function ukToday() {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+    catch (e) { return new Date().toISOString().slice(0, 10); }
+  }
+  function remindable(day) {
+    var d = new Date(day + 'T00:00:00Z');
+    if (!day || isNaN(d.getTime())) return false;
+    d.setUTCDate(d.getUTCDate() - 7);
+    return ukToday() < d.toISOString().slice(0, 10);
+  }
   function https(u) { return typeof u === 'string' && /^https:\/\/[^\s"'<>]+$/.test(u) ? u : null; }
   // A shop's link as PlayCord's server takes one (engine plainhttps.ts): a plain host, no "@" before it and no backslash,
   // so "https://hmv.com@evil.example/" isn't shown as "See it at HMV" (Chuck's review of 1.0.1956, CH-06).
@@ -351,13 +364,15 @@
       var mail = null, news = null;
       if (state.emails) {
         var draft = drafts[it.key] || {};
-        mail = el('input', { type: 'email', id: 'mail-' + it.key, maxlength: '254', autocomplete: 'email', inputmode: 'email', placeholder: 'For where to buy it' + (state.day ? ', and a reminder' : ''), value: draft.email || undefined });
+        mail = el('input', { type: 'email', id: 'mail-' + it.key, maxlength: '254', autocomplete: 'email', inputmode: 'email', placeholder: 'For where to buy it' + (remindable(state.day) ? ', and a reminder' : ''), value: draft.email || undefined });
         news = el('input', { type: 'checkbox', id: 'news-' + it.key, checked: !!draft.news });
         mail.addEventListener('input', function () { (drafts[it.key] = drafts[it.key] || {}).email = mail.value; });
         news.addEventListener('change', function () { (drafts[it.key] = drafts[it.key] || {}).news = news.checked; });
         parts.push(el('label', { for: 'mail-' + it.key, text: 'Your email (optional)' }), mail,
           el('p', { class: 'help', text: state.day
-            ? 'PlayCord emails you where to buy it and a reminder a week before. It’s deleted the day after, and used for nothing else unless you tick below and confirm it.'
+            ? (remindable(state.day)
+              ? 'PlayCord emails you where to buy it and a reminder a week before. It’s deleted the day after, and used for nothing else unless you tick below and confirm it.'
+              : 'PlayCord emails you where to buy it. It’s deleted the day after, and used for nothing else unless you tick below and confirm it.')
             : 'PlayCord emails you where to buy it. It’s deleted after two months, and used for nothing else unless you tick below and confirm it.' }),
           el('label', { class: 'tick', for: 'news-' + it.key }, [news, el('span', { text: state.newsBox || 'Also send me occasional emails about PlayCord. I’ll confirm it from my email.' })]));
       }
@@ -390,7 +405,7 @@
     document.getElementById('heading').textContent = heading;
     var when = document.getElementById('when');
     if (state.day && o.name) { when.textContent = o.name + ', ' + longDay(state.day); when.hidden = false; } else when.hidden = true;
-    document.getElementById('lede').textContent = 'Records ' + (who || 'they') + (who ? ' would' : '’d') + ' love, each with the best price PlayCord has found' + (state.updatedAt ? ' (updated ' + dayWords(state.updatedAt) + ')' : '') + '.';
+    document.getElementById('lede').textContent = 'Records ' + (who || 'they') + (who ? ' would' : '’d') + ' love, with the best price PlayCord has found for each, where it has one' + (state.updatedAt ? ' (updated ' + dayWords(state.updatedAt) + ')' : '') + '.';
     var takenBy = {};
     (state.taken || []).forEach(function (t) { takenBy[t.key] = t.by || ''; });
     var items = state.items || [];
