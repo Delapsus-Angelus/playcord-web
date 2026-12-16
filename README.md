@@ -15,5 +15,7 @@ from PlayCord's server by the secret after the `#` in its link, which never reac
 - `about.html`, `terms.html`, `privacy.html`, `support.html`, `complaints.html`: the legal and help pages. These are
   written by the PlayCord repository's `scripts/web-pages.ts` (`npx tsx scripts/web-pages.ts ../playcord-web`), so
   change them there, not here.
+- `.well-known/apple-app-site-association`: which links open PlayCord where it's installed: `/app`, and `/admin` with its
+  parts (staff only, PlayCord 1.0.4). `admin/`: what those `/admin` links show where PlayCord isn't installed.
 - `csp.py`: adds each page's Content-Security-Policy. Run `python3 csp.py .` after changing any page's script.
 - `CNAME` (the playcord.app domain) and `robots.txt` (link-preview bots may read the pages; search engines the home page alone).

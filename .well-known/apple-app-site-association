@@ -13,6 +13,14 @@
           {
             "/": "/app/*",
             "comment": "And anything below it."
+          },
+          {
+            "/": "/admin",
+            "comment": "playcord.app/admin opens PlayCord's Admin, for staff, where PlayCord is installed (1.0.4)."
+          },
+          {
+            "/": "/admin/*",
+            "comment": "And its parts: /admin/members, /admin/money and the like."
           }
         ]
       }
