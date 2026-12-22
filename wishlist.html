@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tARuS94zmSgXAeuMCROX6z/X0ffbQ95Ad1s5S7tDElY='; style-src 'unsafe-inline'; img-src 'self' data: https://coverartarchive.org https://archive.org https://*.archive.org https://fyswlovbnndgbipmpquv.supabase.co/storage/v1/object/public/covers/; connect-src https://fyswlovbnndgbipmpquv.supabase.co; base-uri 'none'; form-action 'none'">
-<meta name="theme-color" content="#141519">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-j1QnVtyWCYE6GhW4KZg4e+JpkgBCV/CghTcDzVa9BKI='; style-src 'unsafe-inline'; img-src 'self' data: https://coverartarchive.org https://archive.org https://*.archive.org https://fyswlovbnndgbipmpquv.supabase.co/storage/v1/object/public/covers/; font-src 'self'; connect-src https://fyswlovbnndgbipmpquv.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0D090A">
 <title>A gift list on PlayCord</title>
 <meta name="description" content="Records they’d love, with the best price PlayCord has found for each, where it has one. Tap “I’m getting this” so nobody buys the same one twice.">
 <!-- What Messages, WhatsApp and the rest show for the link (Phil, 28 October 2026, 18:24: "look at the top of the
@@ -17,33 +17,37 @@
 <meta property="og:title" content="A gift list on PlayCord">
 <meta property="og:description" content="Records they’d love, with the best price PlayCord has found for each, where it has one. Tap “I’m getting this” so nobody buys the same one twice.">
 <meta property="og:url" content="https://playcord.app/wishlist.html">
-<meta property="og:image" content="https://playcord.app/og-gift-list.png">
+<meta property="og:image" content="https://playcord.app/card-gift-list.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="PlayCord’s record, with the words: Records I’d love">
+<meta property="og:image:alt" content="A record half out of a smiling sleeve, with the words: Records I’d love">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.svg?2" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?2">
+<link rel="preload" href="playcord-bonum.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  /* Headings: TeX Gyre Bonum by the GUST e-foundry, cut down to English letters and renamed as its licence asks. The whole
+     of it, and the licence: https://www.gust.org.pl/projects/e-foundry/tex-gyre/bonum */
+  @font-face { font-family: "PlayCord Bonum"; src: url(playcord-bonum.woff2) format("woff2"); font-display: swap; }
   :root {
-    --page: #F5F5F2; --panel: #FFFFFF; --ink: #141519; --muted: #5B606B; --line: #E4E3DF;
-    --gold: #F2B544; --gold-ink: #141519; --ok: #2F6B4F; --problem: #B42318; --field: #F5F5F2;
-    --night: #141519; --night-ink: #F3F0EA; --night-muted: #A8ADB7; --groove: #2A2B33;
-    --display: "Avenir Next Condensed", "AvenirNextCondensed-Heavy", "Bahnschrift", "Roboto Condensed", "sans-serif-condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    --page: #FFF8EC; --panel: #FFFFFF; --ink: #17100E; --muted: #66574C; --line: #E7DAC3;
+    --gold: #FFBD00; --gold-ink: #0D090A; --ok: #14593A; --problem: #A8200D; --field: #FFF8EC;
+    --night: #0D090A; --night-ink: #FFF3DF; --night-muted: #B9AD9C; 
+    --book: "PlayCord Bonum", "Bookman Old Style", Georgia, serif;
     --body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --page: #141519; --panel: #1C1E24; --ink: #F3F0EA; --muted: #A8ADB7; --line: #2C2F37;
-      --ok: #7BC79B; --problem: #FF8A7A; --field: #141519;
+      --page: #0D090A; --panel: #1A1413; --ink: #FFF3DF; --muted: #B9AD9C; --line: #362D28;
+      --ok: #A6DDB9; --problem: #FF8A7A; --field: #0D090A;
     }
-    :root:not([data-theme="light"]) .hero { border-bottom: 1px solid #2C2F37; }
+    :root:not([data-theme="light"]) .hero { border-bottom: 1px solid #362D28; }
   }
-  :root[data-theme="dark"] .hero { border-bottom: 1px solid #2C2F37; }
+  :root[data-theme="dark"] .hero { border-bottom: 1px solid #362D28; }
   :root[data-theme="dark"] {
-    --page: #141519; --panel: #1C1E24; --ink: #F3F0EA; --muted: #A8ADB7; --line: #2C2F37;
-    --ok: #7BC79B; --problem: #FF8A7A; --field: #141519;
+    --page: #0D090A; --panel: #1A1413; --ink: #FFF3DF; --muted: #B9AD9C; --line: #362D28;
+    --ok: #A6DDB9; --problem: #FF8A7A; --field: #0D090A;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -51,20 +55,21 @@
 
   /* The top: PlayCord's record in the corner, as if slid out of its sleeve, under the list's name. */
   .hero { position: relative; overflow: hidden; background: var(--night); color: var(--night-ink); padding: 22px 16px 26px; padding-top: max(22px, env(safe-area-inset-top)); }
-  .hero-in { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
-  .brand { display: inline-flex; align-items: center; gap: 8px; font: 800 1.05rem/1 var(--display); font-stretch: condensed; letter-spacing: 0.02em; color: var(--night-ink); text-decoration: none; }
-  .brand svg { width: 26px; height: 26px; flex: none; }
-  h1 { margin: 44px 0 0; max-width: 11ch; font: 800 clamp(2.7rem, 12.5vw, 4.9rem)/0.94 var(--display); font-stretch: condensed; letter-spacing: -0.005em; overflow-wrap: anywhere; }
+  .hero-in { position: relative; z-index: 1; max-width: 648px; margin: 0 auto; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--night-ink); text-decoration: none; }
+  .brand .mark { width: 40px; height: 40px; flex: none; } .brand .name { height: 24px; width: auto; flex: none; transform: translateY(2px); }
+  .brand, nav a { position: relative; } .brand::after, nav a::after { content: ""; position: absolute; inset: -5px -6px -7px; }     /* 44 points for a finger, with the look as it was */
+  h1 { margin: 44px 0 0; max-width: 11.5em; font: 400 clamp(2.1rem, 9.6vw, 3.6rem)/1.08 var(--book); letter-spacing: -0.022em; overflow-wrap: anywhere; }
   .when[hidden] { display: none; }
-  .when { margin: 14px 0 0; display: inline-block; background: var(--gold); color: var(--gold-ink); font: 800 1.05rem/1 var(--display); font-stretch: condensed; letter-spacing: 0.01em; padding: 9px 12px 8px; border-radius: 6px; }
+  .when { margin: 14px 0 0; display: inline-block; background: var(--gold); color: var(--gold-ink); font: 700 .95rem/1.1 var(--body); padding: 8px 12px; border-radius: 6px; }
   /* The foot of the top: what the list is, beside the record, which always starts below the name and the day. */
   .foot { position: relative; min-height: 158px; padding-top: 26px; }
   .foot .lede { position: relative; z-index: 1; max-width: calc(100% - 158px); margin: 0; color: var(--night-muted); }
-  .disc { position: absolute; top: 6px; right: -112px; width: 254px; height: 254px; z-index: 0; pointer-events: none; transform: rotate(-38deg); }
-  .disc svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 0 40px rgba(242, 181, 68, 0.14)); }
+  .disc { position: absolute; top: 6px; right: -92px; width: 250px; height: 250px; z-index: 0; pointer-events: none; }
+  .disc svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 0 40px rgba(0, 0, 0, 0.25)); }
   @media (prefers-reduced-motion: no-preference) {
     .disc { animation: slide-out 1.4s cubic-bezier(.2, .8, .2, 1) both; }
-    @keyframes slide-out { from { transform: translateX(80px) rotate(-100deg); opacity: 0; } to { transform: rotate(-38deg); opacity: 1; } }
+    @keyframes slide-out { from { transform: translateX(80px) rotate(14deg); opacity: 0; } to { transform: none; opacity: 1; } }
   }
   @media (min-width: 560px) { h1 { margin-top: 56px; } .foot { min-height: 190px; } .foot .lede { max-width: 330px; } .disc { width: 320px; height: 320px; right: -40px; } }
 
@@ -73,7 +78,7 @@
   .lookaway { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; margin: 0 0 22px; font-size: 0.93rem; color: var(--muted); }
   .lookaway svg { flex: none; width: 20px; height: 20px; margin-top: 1px; color: var(--ink); }
   .how { margin: 0 0 6px; }
-  h2 { font: 800 1.7rem/1.05 var(--display); font-stretch: condensed; margin: 30px 0 12px; display: flex; align-items: baseline; gap: 10px; }
+  h2 { font: 400 1.55rem/1.15 var(--book); letter-spacing: -0.022em; margin: 30px 0 12px; display: flex; align-items: baseline; gap: 10px; }
   h2 .n { font: 600 0.95rem/1 var(--body); color: var(--muted); }
 
   /* The records: one sleeve-white panel, each record a row, its cover like a sleeve in a crate. */
@@ -81,10 +86,10 @@
   li.rec { display: grid; grid-template-columns: 92px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line); }
   li.rec:first-child { border-top: 0; }
   li.rec.taken .sleeve { filter: grayscale(0.6); opacity: 0.75; }
-  .sleeve { width: 92px; height: 92px; border-radius: 4px; display: block; object-fit: cover; background: var(--line); box-shadow: 0 1px 0 rgba(0,0,0,0.04), 0 6px 14px -6px rgba(20, 21, 25, 0.45); }
+  .sleeve { width: 92px; height: 92px; border-radius: 4px; display: block; object-fit: cover; background: var(--line); box-shadow: 0 1px 0 rgba(0,0,0,0.04), 0 6px 14px -6px rgba(13, 9, 10, 0.45); }
   .sleeve.none { display: grid; place-items: center; background: var(--night); }
   .sleeve.none svg { width: 56px; height: 56px; }
-  .title { margin: 0; font: 800 1.32rem/1.08 var(--display); font-stretch: condensed; overflow-wrap: anywhere; }
+  .title { margin: 0; font: 700 1.12rem/1.25 var(--body); overflow-wrap: anywhere; }
   .by { margin: 4px 0 0; color: var(--muted); overflow-wrap: anywhere; }
   .price { margin: 10px 0 0; font-size: 0.97rem; }
   .price strong { font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -92,7 +97,7 @@
   .shop:hover { text-decoration-thickness: 3px; }
   .act { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   button { font: inherit; border-radius: 999px; padding: 11px 18px; min-height: 46px; cursor: pointer; border: 1px solid transparent; }
-  button.get { background: var(--gold); color: var(--gold-ink); font: 800 1.08rem/1 var(--display); font-stretch: condensed; letter-spacing: 0.01em; padding: 13px 20px 12px; }
+  button.get { background: var(--gold); color: var(--gold-ink); font: 700 1rem/1.1 var(--body); padding: 13px 20px; }
   button.get:hover { filter: brightness(1.05); }
   button.plain { background: transparent; color: var(--ink); border-color: var(--line); }
   button:disabled { opacity: 0.6; cursor: default; }
@@ -111,48 +116,27 @@
   .empty { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
 
   /* What PlayCord is, for people who've never heard of it (Phil, 28 October 2026, 02:45). */
-  .getapp { margin: 36px 0 0; background: var(--night); color: var(--night-ink); border-radius: 14px; padding: 22px 20px; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; overflow: hidden; }
-  .getapp h2 { margin: 0 0 6px; color: var(--night-ink); }
-  .getapp p { margin: 0; color: var(--night-muted); max-width: 44ch; }
+  .getapp { margin: 36px 0 0; background: #0D090A; color: #FFF3DF; box-shadow: 0 0 0 1px var(--line); border-radius: 14px; padding: 22px 20px; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; overflow: hidden; }
+  .getapp h2 { margin: 0 0 6px; color: #FFF3DF; }
+  .getapp a { color: inherit; }     /* it was the browser's own dark blue, on black */
+  .sleeve { --night: #211A17; }     /* a sleeve with no picture: quiet, by day and by night */
+  .getapp p { margin: 0; color: #EADFCD; max-width: 44ch; }
   .getapp .soon { margin-top: 12px; color: var(--gold); font-weight: 600; font-size: 0.92rem; }
   .getapp svg { width: 84px; height: 84px; }
   footer { margin: 26px 0 40px; color: var(--muted); font-size: 0.85rem; text-align: center; }
   footer a { color: inherit; }
   @media (max-width: 380px) { li.rec { grid-template-columns: 72px 1fr; gap: 12px; } .sleeve { width: 72px; height: 72px; } .getapp { grid-template-columns: 1fr; } .getapp svg { display: none; } }
-  .getapp a { color: inherit; }
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="hero-in">
-    <a class="brand" href="./">
-      <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="50" fill="#F7F5F0"/><circle cx="50" cy="50" r="38" fill="#0B0B0D"/><circle cx="50" cy="50" r="15" fill="#F2B544"/><circle cx="50" cy="50" r="3.4" fill="#0B0B0D"/></svg>
-      PlayCord
-    </a>
+    <a class="brand" href="./" aria-label="PlayCord"><svg class="mark" viewBox="0 0 590 590" aria-hidden="true" focusable="false"><g id="pc-mark"><rect width="590" height="590" rx="131.275" fill="#FF4800"/><g transform="translate(294.988 251.582)"><circle r="214" fill="#0D090A"/><circle r="83.6" fill="#FFBD00"/><circle r="14" fill="#0D090A"/><path d="M-125.04 -129.48 A180 180 0 0 1 -25.05 -178.25 M-102.81 -106.46 A148 148 0 0 1 -20.6 -146.56" fill="none" stroke="#FFF3DF" stroke-width="15" stroke-linecap="round"/></g><g transform="translate(295 236) rotate(-5.85)"><path d="M-231 0 H-94 C-90 0 -91 3 -90 7 C-79 55 -43 84 0 84 C43 84 79 55 90 7 C91 3 90 0 94 0 H231 Q238 0 238 8 V278 Q238 286 230 286 H-230 Q-238 286 -238 278 V8 Q-238 0 -231 0 Z" fill="#FFF3DF"/><path d="M162.83 132.74 A192 192 0 0 1 -162.83 132.74" fill="none" stroke="#FF4800" stroke-width="48" stroke-linecap="round"/></g></g></svg><svg class="name" viewBox="0 0 586 125" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M24 100c-2 0-4.5-.5-5.5-.5-7-1.5-6.5-1.5-10.5-3.5-9.5-5-10.5-13.5-1.5-18 2.5-1.5 3.5-2 5-3 1-1 3.5-4.5 3.5-5 0-.5 0-.5.5-1 .5-1 1-3.5 1.5-6 1-7 0-33-1.5-35.5-.5-.5-.5-1-.5-1 0-1-3-4-6-5.5-4.5-2.5-6-4.5-6-7.5 0-4 3-7 9-10 1.5-.5 6-2 8.5-2.5 1 0 3 0 4.5-.5 3-.5 33-.5 37.5-.5 1.5.5 4 .5 6 1 3.5 0 5 .5 8.5 1.5 1 .5 2 .5 2.5.5 0 0 1 0 1.5.5 .5.5 1 .5 1 .5 .5 0 6.5 3 7.5 3.5 .5.5 1 1 1.5 1 .5.5 1 1 1.5 1 3 2.5 7 7.5 8.5 12 1.5 4 2.5 9.5 2 12.5-.5 1-.5 2.5-1 4-3 16.5-20.5 26-43.5 24-2.5 0-4.5-.5-4.5-.5-1-.5-4-1-4-.5-1.5 1 .5 9.5 2.5 12 .5.5.5.5.5.5 0 .5 2.5 2 3 2.5 7 3.5 9.5 7.5 7.5 13-1.5 3-7.5 8-10 8 0 0-.5 0-1.5.5-1 .5-3.5 1-6 2-2 0-2.5.5-8 1-3.5.5-10 .5-14-.5zM60 46c3-.5 4.5-1.5 6.5-4 4.5-5.5 4-17.5-1.5-22.5-5-5-13.5-3.5-15 2.5-.5 2.5-.5 17.5 0 20 .5 4.5 4.5 6 10 4zM113.5 99c-4.5-1-6-1.5-7-1.5-.5-.5-1-.5-1.5-.5-.5 0-5-2.5-6-3-4-4-3-9 3-13 3-2.5 4.5-6 5-12 .5-2 .5-3.5.5-4 .5-1.5.5-37 0-39-1-4-2-6-4.5-7-2.5-1-3.5-4.5-2.5-7.5 1-2.5 2-3.5 6-6 .5-.5 5.5-2.5 6-2.5 0 0 .5 0 1-.5 1 0 3-1 5-1.5 11-2 15.5-1.5 18 3 .5 1 .5 1 .5 35 0 33.5 0 33.5.5 35.5 1.5 3.5 2 5 4.5 7.5 4.5 5 4 10.5-2 13.5-1 .5-2 1-2.5 1 0 .5-.5.5-1 .5 0 0-1 0-2 .5-5 1.5-16.5 2-21 1.5zM160.5 98.5c-5-1-7-2-10-5-2-2.5-4.5-6-4.5-7.5 0 0 0-1-.5-1.5-1-2-1-8 0-10.5 .5-.5.5-1.5.5-1.5 0-.5 1.5-3 2-4 1.5-3 3.5-5 7-7.5 2-1 5.5-3 6-3 .5 0 1 0 1.5-.5 .5-.5 1-.5 1.5-.5 0 0 .5 0 1-.5 .5 0 1.5-.5 2.5-.5 1 0 1.5-.5 2-.5 .5 0 1.5-.5 3-.5 11-2 11-2 11-6.5 0-3.5-.5-5.5-1.5-7-3-4-8.5-2.5-9 2.5-.5 4.5-2.5 7.5-6.5 9.5-7.5 3-14.5 1-17-4.5-1-3-.5-9 1-10 .5-2 8-8 10-8 0 0 .5 0 .5-.5 .5 0 2-.5 6-2 6.5-2 20.5-2 27 0 9.5 3 13.5 6.5 16.5 14 .5 2 1 3.5 1 15 .5 13 .5 13 2.5 15.5 .5 1 3 2 4.5 2 3 0 3.5 8 1 11 0 0-.5.5-1 1 0 .5-1.5 1.5-2 2.5-2.5 2-2.5 2-4 3-2.5 1.5-3 2-3.5 2.5-.5 0-1 0-1 .5-1 .5-5.5 2-8 2-5.5 1-11.5-2-13.5-6.5-1-2-1-2-3.5.5-1.5 1.5-5.5 4.5-6 4.5 0 0-.5 0-1 .5-.5.5-1 .5-1 .5 0 0-.5 0-1 .5-.5 0-3 1-6 1.5-1.5 0-5 0-7.5-.5zM180 79.5c3-2 3-2.5 3-9.5 0-6.5 0-7-3.5-5.5-.5.5-1 .5-1 .5-1.5 0-4.5 2.5-6 4-4 6 2 14.5 7.5 10.5zM224 124c-6-1-12-4-14-8-.5-.5-1-1.5-1-2-7-12.5 7.5-28.5 20-22.5 3 1.5 6 4.5 6 5.5 0 1 1.5 2 2 2 3.5 0 6.5-6 4.5-10-.5-1-1-2.5-1.5-3.5-.5-1-1.5-3-2-3.5-2-4.5-5.5-12-8-17-1.5-2.5-7-14.5-7.5-15 0 0-.5-1-1-2-.5-1-1-2-1-2-.5-1-3-3.5-4-4.5-7.5-5-6.5-10 2.5-13 5.5-1.5 25-1.5 30 0 6.5 2.5 8 6.5 3.5 10.5-2 2-2.5 3-2.5 5 0 2 .5 4 3 10 4 9 4.5 9.5 5.5 7 1-2.5 1-2 2.5-5.5 0-.5 0-1.5.5-1.5 0-.5.5-1.5.5-2 0-.5.5-1.5 1-3 2-5 1.5-7-1-9.5-7.5-7 1.5-13.5 16-12 10.5 1.5 12.5 6.5 5.5 13.5-1.5 1-2.5 2.5-2.5 2.5 0 0-.5.5-.5 1-1 1.5-3.5 6.5-3.5 7 0 .5 0 1-.5 1.5-.5.5-.5 1-.5 1 0 .5-.5 1-1.5 3.5 0 .5-.5 1.5-.5 2-1 2.5-1.5 3-1.5 4-.5.5-.5 1-.5 1 0 0 0 1-.5 1.5 0 .5-.5 1.5-.5 2-.5 0-.5 1-1 1.5 0 .5-.5 1.5-.5 1.5 0 .5-.5 1-.5 1.5-.5.5-.5 1.5-1 2.5-1 3-1.5 4-2 5.5-.5 1-1 2-1 2.5 0 .5-.5 1-.5 1.5-.5.5-.5 1-.5 1.5-1 2-1.5 3-1.5 3.5-.5.5-.5 1-.5 1 0 .5 0 1-.5 1.5 0 .5-.5 2-1 2.5-1.5 4.5-4.5 11.5-6 13-.5.5-.5 1-.5 1 0 .5-3.5 5-6 7-2.5 2.5-3 3-6 5-1.5 1-4.5 2-6 2.5-1 .5-2 .5-2.5 1-1 0-8 .5-9.5 0zM326 101c-7-.5-14.5-3.5-21-7.5-4-3-9-7.5-11-11 0-.5-.5-1-1-1.5-1-1.5-3-6-3-6.5 0 0 0-.5-.5-1-.5-.5-.5-1-.5-1 0-.5 0-1-.5-1.5-.5-1-1-2.5-1.5-5.5-.5-1-.5-2.5-1-3.5-.5-2.5 0-15 .5-18 0-1 .5-2.5.5-3 .5-1 .5-2.5 1-3.5 .5-1 .5-2 1-3 0-.5.5-1.5.5-2 3.5-6.5 3.5-7.5 6-11 .5-.5 1-1.5 1.5-1.5 1-2 7-7.5 9-9.5 3.5-3 11.5-7.5 15.5-8.5 .5 0 1.5 0 2-.5 .5 0 1.5-.5 2.5-.5 1 0 2-.5 2.5-.5 4.5-1.5 18.5-.5 26.5 2.5 13 4.5 21.5 16 20 26.5-.5 2.5-1 5-1.5 5.5 0 .5-.5 1.5-1 2.5-2 4-7 8-12 8.5-6.5 1-11.5-.5-15-4-5-5-5.5-12-1.5-17 3.5-4-4.5-10.5-10.5-7.5-.5.5-1 .5-1 .5-.5 0-3 1-4 2-11 9-12 34.5-1 45 2.5 3 6.5 5.5 9 6 .5 0 1.5.5 2.5.5 2 .5 5 .5 7.5 0 1-.5 2.5-.5 2.5-.5 .5 0 1 0 1.5-.5 .5-.5 1-.5 1.5-.5 0 0 2-1 3-1.5 .5-.5 2-1.5 3.5-3 4.5-4 7-4.5 9.5-2 2 1.5 2.5 7 1.5 11 0 .5-.5 2-.5 2 0 1-.5 1.5-1.5 4-2.5 4.5-5.5 8.5-9.5 11.5-2 1.5-2 1.5-3 2.5-1 .5-1.5 1-2 1-.5 0-1.5.5-2 1-1 .5-2 1-2.5 1 0 .5-.5.5-1 .5 0 0-.5 0-1 .5-.5.5-1.5.5-1.5.5-.5 0-1.5 0-2 .5-1.5.5-3 1-6 1.5-1.5 0-8 0-11 0zM400.5 99c-11-1.5-20.5-8-25-17 0-.5-1-2-1-2.5-.5-.5-.5-1-.5-1 0-.5 0-1-.5-2 0-.5-.5-1.5-.5-2.5-.5-1-.5-2-1-3 0-1.5 0-12 0-13 .5-1 .5-2 1-3 0-1 .5-2 .5-2.5 .5-.5.5-1 .5-1 0-.5 3-7 3.5-7.5 .5-.5.5-.5.5-1 0-.5 4.5-5.5 7-7.5 .5-.5 1-.5 1-1 .5 0 3.5-2 4.5-3 .5 0 1.5-.5 2.5-1 1-.5 2-1 2-1 1-.5 5-1.5 7.5-2 5-1 13-.5 18.5 1 1 .5 2 .5 2.5.5 0 0 .5 0 1 .5 .5.5 1.5.5 1.5.5 0 0 1 .5 2.5 1 7.5 4 11 8 15 16.5 .5 1 1.5 4 2 6.5 1 4.5.5 12.5-1 17.5-.5 1-.5 2-.5 2 0 0 0 1-.5 1.5-.5.5-.5 1-.5 1 0 .5-1.5 4-2.5 5.5-1.5 3-6.5 8-10.5 11-1.5 1.5-6 3.5-9 4.5-6.5 2.5-14.5 3-20.5 2zM413.5 76c1-.5 3.5-3 3.5-4 0 0 0-.5.5-1 2-4 1.5-12.5-1-20-6-15.5-19.5-6.5-16 11 2 10 7.5 16 13 14zM457 99c-.5-.5-2-.5-3.5-1-11-2-14.5-8-7.5-14 4.5-4 5-5.5 5-21.5 0-15.5 0-15-5-18-5-3-2.5-9.5 5-13 .5 0 1.5-.5 2-1 .5-.5 3-1 6-2 6-2 12-1 14.5 2 1 1 2.5 4 2 4.5 0 .5.5 1 1 1 1-1.5 4.5-5 6.5-6 4-2.5 9-3.5 12.5-2.5 .5.5 1 .5 1.5.5 4.5 0 9 9.5 6.5 14.5-.5.5-1 1.5-1 2.5-.5 1-1 1.5-1 2-4 10-13 12-17 5-2.5-4.5-5.5-3.5-7 1-.5 3-.5 19 0 22.5 1 4 3 6.5 5.5 8 5.5 3.5 5 9.5-1 12.5-2 1-3 1.5-8 2.5-2.5.5-15 .5-17 .5zM524 98.5c-9.5-2-16.5-8.5-21.5-19.5-2.5-5.5-3.5-17.5-2-23.5 .5-.5.5-1.5.5-2 0-.5 1-4 1.5-5 4-8 7.5-13 11.5-15.5 .5 0 .5-.5 1-.5 1.5-2 7-4 11.5-5 6-.5 9.5 0 15.5 3 1.5.5 3 1 3 1 .5-.5 0-5.5-.5-6.5-.5-.5-.5-1.5-.5-1.5 0-1-3.5-3.5-5-3.5-.5 0-3-2-3.5-3.5-2-4.5 1-9 8.5-12 .5-.5 1.5-.5 2-1 .5-.5 1.5-.5 1.5-.5 .5 0 1 0 1-.5 1 0 3-1 5.5-1.5 1 0 2.5 0 3-.5 3-.5 11-.5 12.5 0 .5.5 1 .5 1.5.5 .5 0 2.5 2 3.5 4 .5 1.5.5 1.5.5 31.5 0 16.5 0 30.5.5 30.5 0 0 0 1.5.5 2.5 .5 4 3 8 5 8.5 4 1 6.5 8.5 3.5 12-.5 1-5.5 5-7.5 5.5-5 2.5-9 3.5-14 3.5-2 0-6.5-1-8-1.5 0-.5-.5-.5-1-.5-1 0-4.5-3.5-5.5-5.5-1-2-1-2-2.5-.5-2.5 2.5-4.5 4-6 5-.5 0-1 0-1 .5-2.5 1.5-10 2.5-15 2zM541.5 77.5c2-1.5 3-3 4-6.5 1-3.5 1-15.5 0-19-2.5-9.5-10-11.5-14-4-.5 1-1 2-1 2.5 0 0-.5 1.5-.5 2.5-3 14 4 28.5 11.5 24.5z"/></svg></a>
     <h1 id="heading">A gift list</h1>
     <p class="when" id="when" hidden></p>
     <div class="foot">
       <p class="lede" id="lede">Records from PlayCord, with the best price it has found for each, where it has one.</p>
-      <div class="disc" aria-hidden="true">
-    <svg viewBox="0 0 100 100" focusable="false">
-      <defs>
-        <path id="pcover" d="M 11.820 50 A 38.180 38.180 0 0 1 88.180 50"/>
-        <path id="pcunder" d="M 4.764 50 A 45.236 45.236 0 0 0 95.236 50"/>
-      </defs>
-      <circle cx="50" cy="50" r="50" fill="#F7F5F0"/>
-      <circle cx="50" cy="50" r="35" fill="#0B0B0D"/>
-      <circle cx="50" cy="50" r="30.1" fill="none" stroke="#2A2A30" stroke-width="0.9" opacity="0.9"/>
-      <circle cx="50" cy="50" r="24.5" fill="none" stroke="#2A2A30" stroke-width="0.9" opacity="0.9"/>
-      <path d="M 20.90 33.20 A 33.60 33.60 0 0 1 38.51 18.43 L 44.97 36.19 A 14.70 14.70 0 0 0 37.27 42.65 Z" fill="#FFFFFF" opacity="0.1"/>
-      <path d="M 79.10 66.80 A 33.60 33.60 0 0 1 61.49 81.57 L 55.03 63.81 A 14.70 14.70 0 0 0 62.73 57.35 Z" fill="#FFFFFF" opacity="0.06"/>
-      <circle cx="50" cy="50" r="12.25" fill="#F2B544"/>
-      <circle cx="50" cy="50" r="2.6" fill="#0B0B0D"/>
-      <text fill="#0B0B0D" font-size="12" font-weight="700" letter-spacing="2.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"><textPath href="#pcover" startOffset="50%">PLAYCORD</textPath></text>
-      <text fill="#0B0B0D" font-size="7.6" font-weight="700" letter-spacing="0.9" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"><textPath href="#pcunder" startOffset="50%">PLAYLISTS + RECORDS</textPath></text>
-      <circle cx="7.5" cy="50" r="1.5" fill="#0B0B0D"/>
-      <circle cx="92.5" cy="50" r="1.5" fill="#0B0B0D"/>
-    </svg>
-      </div>
+      <div class="disc" aria-hidden="true"><svg viewBox="40 26 536 530" aria-hidden="true" focusable="false"><g transform="translate(294.988 251.582)"><circle r="212.2" fill="#0D090A" stroke="#FFBD00" stroke-width="3.6"/><g fill="none" stroke="#2B2220" stroke-width="1.8"><circle r="99"/><circle r="118"/><circle r="137"/><circle r="156"/><circle r="175"/><circle r="194"/></g><circle r="83.6" fill="#FFBD00"/><circle r="14" fill="#0D090A"/><path d="M-125.04 -129.48 A180 180 0 0 1 -25.05 -178.25 M-102.81 -106.46 A148 148 0 0 1 -20.6 -146.56" fill="none" stroke="#FFF3DF" stroke-width="15" stroke-linecap="round"/></g><g transform="translate(295 236) rotate(-5.85)"><path d="M-231 0 H-94 C-90 0 -91 3 -90 7 C-79 55 -43 84 0 84 C43 84 79 55 90 7 C91 3 90 0 94 0 H231 Q238 0 238 8 V278 Q238 286 230 286 H-230 Q-238 286 -238 278 V8 Q-238 0 -231 0 Z" fill="#FFF3DF"/><path d="M162.83 132.74 A192 192 0 0 1 -162.83 132.74" fill="none" stroke="#FF4800" stroke-width="48" stroke-linecap="round"/></g></svg></div>
     </div>
   </div>
 </header>
@@ -164,7 +148,7 @@
       <p>It turns the songs you love into a record collection: which albums hold them, what to buy within a budget, and the best price it finds for each.</p>
       <p class="soon"><a href="https://apps.apple.com/gb/app/playcord-playlists-to-vinyl/id6834595034?pt=129799431&amp;ct=web-gifts&amp;mt=8">Get PlayCord on the UK App Store</a>, for iPhone and iPad.</p>
     </div>
-    <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="50" fill="#F7F5F0"/><circle cx="50" cy="50" r="38" fill="#0B0B0D"/><circle cx="50" cy="50" r="32" fill="none" stroke="#2A2A30" stroke-width="1"/><circle cx="50" cy="50" r="26" fill="none" stroke="#2A2A30" stroke-width="1"/><circle cx="50" cy="50" r="15" fill="#F2B544"/><circle cx="50" cy="50" r="3.4" fill="#0B0B0D"/></svg>
+    <svg viewBox="0 0 590 590" aria-hidden="true" focusable="false"><use href="#pc-mark"/></svg>
   </section>
   <footer>Made with <a href="./">PlayCord</a>. Prices change, so check the shop’s page before you buy.<br><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of use</a></footer>
 </main>
@@ -280,7 +264,7 @@
   // so "https://hmv.com@evil.example/" isn't shown as "See it at HMV" (Chuck's review of 1.0.1956, CH-06).
   function shopLink(u) { return https(u) && u.length <= 500 && u.indexOf('\\') < 0 && /^https:\/\/(?=[^\/?#]*\.)[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?(?::\d{1,5})?(?:[\/?#]\S*)?$/i.test(u) ? u : null; }
   function emailOk(s) { return s.length <= 254 && /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)*\.[A-Za-z]{2,}$/.test(s); }
-  var SLEEVE = '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="46" fill="#0B0B0D" stroke="#2A2A30" stroke-width="2"/><circle cx="50" cy="50" r="34" fill="none" stroke="#2A2A30" stroke-width="1.5"/><circle cx="50" cy="50" r="16" fill="#F2B544"/><circle cx="50" cy="50" r="3.5" fill="#0B0B0D"/></svg>';
+  var SLEEVE = '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="46" fill="#0D090A" stroke="#2B2220" stroke-width="2"/><circle cx="50" cy="50" r="34" fill="none" stroke="#2B2220" stroke-width="1.5"/><circle cx="50" cy="50" r="16" fill="#FFBD00"/><circle cx="50" cy="50" r="3.5" fill="#0D090A"/></svg>';
 
   async function call(route, body) {
     var res;

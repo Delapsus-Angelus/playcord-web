@@ -7,12 +7,13 @@ EXTRA = {'index.html': {'font-src': 'data:'}, 'wishlist.html': {'connect-src': S
 root = pathlib.Path(sys.argv[1])
 for f in sorted(root.glob('*.html')):
     s = f.read_text()
+    if '<html' not in s: continue                                  # Google's own small file, which isn't a page
     s = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>\n', '', s)
     hashes = ["'sha256-%s'" % base64.b64encode(hashlib.sha256(m.encode()).digest()).decode() for m in re.findall(r'<script>(.*?)</script>', s, re.S)]
     extra = EXTRA.get(f.name, {})
     parts = ["default-src 'none'", "script-src " + (' '.join(hashes) or "'none'"), "style-src 'unsafe-inline'",
              "img-src 'self' data:" + (' ' + extra['img-src'] if 'img-src' in extra else ''),
-             *(['font-src ' + extra['font-src']] if 'font-src' in extra else []),
+             "font-src " + extra.get('font-src', "'self'"),
              "connect-src " + extra.get('connect-src', "'none'"), "base-uri 'none'", "form-action 'none'"]
     meta = '<meta http-equiv="Content-Security-Policy" content="%s">\n' % '; '.join(parts)
     anchor = '<meta name="referrer" content="no-referrer">\n'
