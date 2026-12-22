@@ -3,7 +3,7 @@
 import base64, hashlib, re, sys, pathlib
 SUPA = 'https://fyswlovbnndgbipmpquv.supabase.co'
 COVERS = 'https://coverartarchive.org https://archive.org https://*.archive.org ' + SUPA + '/storage/v1/object/public/covers/'
-EXTRA = {'wishlist.html': {'connect-src': SUPA, 'img-src': COVERS}, 'news.html': {'connect-src': SUPA}, 'stop.html': {'connect-src': SUPA}, 'survey.html': {'connect-src': SUPA}}
+EXTRA = {'index.html': {'font-src': 'data:'}, 'wishlist.html': {'connect-src': SUPA, 'img-src': COVERS}, 'news.html': {'connect-src': SUPA}, 'stop.html': {'connect-src': SUPA}, 'survey.html': {'connect-src': SUPA}}
 root = pathlib.Path(sys.argv[1])
 for f in sorted(root.glob('*.html')):
     s = f.read_text()
@@ -12,6 +12,7 @@ for f in sorted(root.glob('*.html')):
     extra = EXTRA.get(f.name, {})
     parts = ["default-src 'none'", "script-src " + (' '.join(hashes) or "'none'"), "style-src 'unsafe-inline'",
              "img-src 'self' data:" + (' ' + extra['img-src'] if 'img-src' in extra else ''),
+             *(['font-src ' + extra['font-src']] if 'font-src' in extra else []),
              "connect-src " + extra.get('connect-src', "'none'"), "base-uri 'none'", "form-action 'none'"]
     meta = '<meta http-equiv="Content-Security-Policy" content="%s">\n' % '; '.join(parts)
     anchor = '<meta name="referrer" content="no-referrer">\n'
