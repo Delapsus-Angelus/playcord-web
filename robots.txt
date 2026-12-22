@@ -12,6 +12,17 @@ Allow: /
 User-agent: LinkedInBot
 Allow: /
 
+# User-requested reading of the public help and legal pages.
+User-agent: Claude-User
+User-agent: ChatGPT-User
+Allow: /$
+Allow: /privacy.html$
+Allow: /support.html$
+Allow: /terms.html$
+Allow: /about.html$
+Allow: /complaints.html$
+Disallow: /
+
 User-agent: *
 Allow: /$
 Disallow: /
