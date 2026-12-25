@@ -8,9 +8,12 @@ from PlayCord's server by the secret after the `#` in its link, which never reac
 - `stop.html`: the stop link in PlayCord's emails to people getting a record from a gift list (`?what=news` for its
   news). Nothing happens until its button is pressed.
 - `news.html`: "Yes, send me them" from the last of those emails. Nothing happens until its button is pressed.
-- `playcord-logo.png`, `apple-touch-icon.png`, `favicon.svg`, `favicon-32.png`, `favicon.ico`: PlayCord's logo, for emails,
-  home screens and browser tabs. The pages ask for the icons with `?2` on the end: raise it when an icon changes, or a
-  phone keeps showing the old one.
+- `playcord-logo.png`: PlayCord's logo, for emails. `email-survey.png`, `email-worked-out.png`, `email-order-ready.png`: the
+  banners at the top of PlayCord's emails.
+- `playcord-icon.svg`, `playcord-icon-32.png`, `playcord-icon-180.png`: the same logo for browser tabs and home screens. When
+  it changes, give all three new names on every page (these are from 25 December 2026): Safari goes on showing an old one by
+  its name, whatever follows the `?`. `favicon.ico`, `favicon.svg`, `favicon-32.png` and `apple-touch-icon.png` hold the same
+  picture under the names a browser asks for by itself, and those older copies of a page ask for.
 - `playcord-bonum.woff2`: the headings' typeface (its licence is named in each page's styles).
 - `index.html`: PlayCord's home page at playcord.app (preview card `card-home.png`; its picture of the app is `home-plan.webp`). `invite.html`: the page a friend
   invite opens (preview card `card-invite.png`). The older `og-` names hold the same pictures, for links already shared.
