@@ -8,7 +8,7 @@ from PlayCord's server by the secret after the `#` in its link, which never reac
 - `stop.html`: the stop link in PlayCord's emails to people getting a record from a gift list (`?what=news` for its
   news). Nothing happens until its button is pressed.
 - `news.html`: "Yes, send me them" from the last of those emails. Nothing happens until its button is pressed.
-- `playcord-logo.png`: PlayCord's logo, for emails. `email-survey.png`, `email-worked-out.png`, `email-order-ready.png`: the
+- `playcord-logo.png`: PlayCord's logo, for emails. `email-survey.png`, `email-playlist.png`, `email-worked-out.png`, `email-order-ready.png`: the
   banners at the top of PlayCord's emails.
 - `playcord-icon.svg`, `playcord-icon-32.png`, `playcord-icon-180.png`: the same logo for browser tabs and home screens. When
   it changes, give all three new names on every page (these are from 25 December 2026): Safari goes on showing an old one by
