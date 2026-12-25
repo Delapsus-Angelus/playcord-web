@@ -5,12 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IWGOLAOynXbI0ZVa6Wh5fls1R4DhRZccZLk1Vl8OP1g='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://fyswlovbnndgbipmpquv.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xV99OOBMj2R0Z8AkBSyHYpdIhvxasB93lO/cOJ/Z1UI='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://fyswlovbnndgbipmpquv.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#0D090A">
 <title>How’s PlayCord going for you?</title>
-<link rel="icon" href="favicon.svg?2" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png?2" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?2">
+<meta name="description" content="A few quick questions for PlayCord’s members, about two minutes.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PlayCord">
+<meta property="og:title" content="How’s PlayCord going for you?">
+<meta property="og:description" content="A few quick questions for PlayCord’s members, about two minutes.">
+<meta property="og:image" content="https://playcord.app/email-survey.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="PlayCord’s logo, a record in a smiling sleeve, with the words: How’s PlayCord going for you?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="playcord-icon.svg" type="image/svg+xml">
+<link rel="icon" href="playcord-icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="playcord-icon-180.png">
 <!-- The survey PlayCord's team emails members (Phil, 3 December 2026: "Let's do a short survey for the users", his card:
      a page on playcord.app, answers kept with the account, sent by PlayCord). The link carries the invitation's own key
      after the #, so it never reaches the website's server; the questions come from PlayCord's server, which keeps the
@@ -36,7 +46,7 @@
   .brand .mark { width: 40px; height: 40px; flex: none; } .brand .name { height: 24px; width: auto; flex: none; transform: translateY(2px); }
   .brand, nav a { position: relative; } .brand::after, nav a::after { content: ""; position: absolute; inset: -5px -6px -7px; }     /* 44 points for a finger, with the look as it was */
   h1 { margin: 34px 0 10px; text-wrap: balance; font: 400 clamp(1.8rem, 7.8vw, 2.7rem)/1.12 var(--book); letter-spacing: -0.022em; }
-  .lede { margin: 0; color: var(--night-muted); max-width: 46ch; }
+  .lede { margin: 0; color: var(--night-muted); max-width: 46ch; text-wrap: balance; }
   main { max-width: 600px; margin: 0 auto; padding: 24px 16px 48px; }
   .q { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 20px; margin: 0 0 14px; }
   fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
@@ -51,6 +61,8 @@
   .opt label:has(input:disabled) { opacity: .45; cursor: default; }
   .scale { display: grid; grid-template-columns: repeat(var(--steps), minmax(0, 1fr)); gap: 6px; }
   .scale label { justify-content: center; padding: 10px 0; border-radius: 10px; font-variant-numeric: tabular-nums; }
+  /* Eleven steps don't fit a finger across a phone: 0 to 5, then 6 to 10. */
+  @media (max-width: 560px) { .scale.long { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
   .ends { display: flex; justify-content: space-between; margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
   .also { margin-top: 10px; }
   textarea { width: 100%; min-height: 96px; resize: vertical; font: inherit; color: var(--ink); background: var(--field); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
@@ -155,12 +167,14 @@
     var opts = el('div', { 'class': q.kind === 'scale' ? 'opt scale' : 'opt' });
     var values = q.kind === 'scale' ? [] : q.options;
     if (q.kind === 'scale') for (var v = q.from; v <= q.to; v++) values.push(String(v));
-    if (q.kind === 'scale') opts.style.setProperty('--steps', String(values.length));
+    if (q.kind === 'scale') { opts.style.setProperty('--steps', String(values.length)); if (values.length > 7) opts.className += ' long'; }
+    // What a choice is called, where the server says (a member in the United States); it's sent back by its own word whatever it's called.
+    var called = function (v) { return (q.labels && Object.prototype.hasOwnProperty.call(q.labels, v) && q.labels[v]) || v; };
     // Up to `pick` of them (the server names it): tick boxes, the rest unavailable once that many are ticked.
     var many = q.kind === 'choice' && q.pick > 1;
     values.forEach(function (v) {
       var l = el('label'); var r = el('input', { type: many ? 'checkbox' : 'radio', name: name, value: v });
-      l.appendChild(r); l.appendChild(el('span', {}, v)); opts.appendChild(l);
+      l.appendChild(r); l.appendChild(el('span', {}, called(v))); opts.appendChild(l);
     });
     if (many) opts.addEventListener('change', function () {
       var boxes = opts.querySelectorAll('input'); var n = opts.querySelectorAll('input:checked').length;
@@ -183,11 +197,19 @@
     }
     if (q.kind === 'scale') {
       var ends = el('div', { 'class': 'ends', 'aria-hidden': 'true' });
-      ends.appendChild(el('span', {}, q.low)); ends.appendChild(el('span', {}, q.high));
+      // (A long scale is on two rows on a phone, so its ends say which number they're of.)
+      var longOne = values.length > 7;
+      ends.appendChild(el('span', {}, (longOne ? q.from + ': ' : '') + q.low)); ends.appendChild(el('span', {}, (longOne ? q.to + ': ' : '') + q.high));
+      // Said by VoiceOver with the first and the last of them, as the line under them isn't read.
+      var steps = opts.querySelectorAll('input');
+      steps[0].setAttribute('aria-label', q.from + ', ' + q.low); steps[steps.length - 1].setAttribute('aria-label', q.to + ', ' + q.high);
       fs.appendChild(ends);
-      if (q.skip) {
-        var also = el('div', { 'class': 'opt also' }); var l2 = el('label'); var r2 = el('input', { type: 'radio', name: name, value: q.skip });
-        l2.appendChild(r2); l2.appendChild(el('span', {}, q.skip)); also.appendChild(l2); fs.appendChild(also);
+      // Beside the steps: not that far yet, or (a server from 25 December 2026) another way of it.
+      var others = (q.skip ? [q.skip] : []).concat(q.also || []);
+      if (others.length) {
+        var also = el('div', { 'class': 'opt also' });
+        others.forEach(function (v) { var l2 = el('label'); l2.appendChild(el('input', { type: 'radio', name: name, value: v })); l2.appendChild(el('span', {}, called(v))); also.appendChild(l2); });
+        fs.appendChild(also);
       }
     }
     box.appendChild(fs);
@@ -276,7 +298,7 @@
         say('We won’t ask again', 'PlayCord won’t send you surveys like this one. Nothing else changes.');
       }, function (e) {
         b.disabled = false; b.textContent = 'Don’t ask me again';
-        why.textContent = e && e.error === 'unknown' ? 'This link isn’t recognised. Open the whole link from the email.' : 'PlayCord couldn’t be reached. Try again in a minute.';
+        why.textContent = e && e.error === 'unknown' ? 'This link doesn’t match a survey. Open the whole link from the email.' : 'PlayCord couldn’t be reached. Try again in a minute.';
       });
     });
     return;
@@ -288,7 +310,7 @@
   }, function (e) {
     lede.textContent = '';
     if (e && e.error === 'gone') say('This survey has closed', 'Thanks all the same.');
-    else if (e && e.error === 'unknown') say('This link isn’t recognised', 'Open the whole link from the email. If it still doesn’t work, the survey may have been for another account.');
+    else if (e && e.error === 'unknown') say('This link doesn’t open a survey', 'Open the whole link from the email. If it still doesn’t work, the survey may have been for another account.');
     else say('PlayCord couldn’t be reached', 'Try again in a minute.');
   });
 })();
