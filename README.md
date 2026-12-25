@@ -15,7 +15,9 @@ from PlayCord's server by the secret after the `#` in its link, which never reac
   its name, whatever follows the `?`. `favicon.ico`, `favicon.svg`, `favicon-32.png` and `apple-touch-icon.png` hold the same
   picture under the names a browser asks for by itself, and those older copies of a page ask for.
 - `playcord-bonum.woff2`: the headings' typeface (its licence is named in each page's styles).
-- `index.html`: PlayCord's home page at playcord.app (preview card `card-home.png`; its picture of the app is `home-plan.webp`). `invite.html`: the page a friend
+- `index.html`: PlayCord's home page at playcord.app (preview card `card-home.png`; its pictures of the app are `home-plan-gb.webp` and `home-plan-us.webp`,
+  the app's own buying order in pounds and in dollars; `home-plan.webp` is the one before, for older copies of the page). What membership costs is
+  said once, in `#sides`; the worked example's sums are held by the PlayCord repository's `engine/test/websiteExample.test.ts`. `invite.html`: the page a friend
   invite opens (preview card `card-invite.png`). The older `og-` names hold the same pictures, for links already shared.
 - `about.html`, `terms.html`, `privacy.html`, `support.html`, `complaints.html`: the legal and help pages. These are
   written by the PlayCord repository's `scripts/web-pages.ts` (`npx tsx scripts/web-pages.ts ../playcord-web`), so
