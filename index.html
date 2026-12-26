@@ -6,7 +6,7 @@
 <meta name="robots" content="index, nofollow">
 <link rel="canonical" href="https://playcord.app/">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Dr9Fqt5oDYKPoJgiA7mIWEPE4w9zp/hW0JACCLSjiog=' 'sha256-N2707pjIeS2rOYZRwrUxi1iimAfghOxgK/06Nfo+qF4='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SeQTrTdp9qygNT5OmgYLHkJoNf3iSfN1iG1vvNzTLIo=' 'sha256-N2707pjIeS2rOYZRwrUxi1iimAfghOxgK/06Nfo+qF4='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#0D090A">
 <title>PlayCord: know which record to buy next</title>
 <meta name="description" content="Turn what you play into records you’ll keep. PlayCord plans which record to buy next, from the songs you play, the records you own and your budget.">
@@ -24,10 +24,8 @@
 <link rel="icon" href="playcord-icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="playcord-icon-180.png">
 <script>
-// Which country's prices to show, by the clock the visitor's own device keeps, and failing that its language. Worked out here, sent nowhere and not kept; UK and US at the example changes it.
-(() => { let zone = ''; try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch {}
-  const us = /^(US\/|America\/(New_York|Detroit|Chicago|Menominee|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Louisville|Indianapolis|Fort_Wayne|Knox_IN|Shiprock|Indiana\/|Kentucky\/|North_Dakota\/)|Pacific\/Honolulu)/.test(zone);
-  document.documentElement.dataset.in = us || (!/^(Europe\/(London|Belfast)|GB)/.test(zone) && /-US$/i.test(navigator.language || '')) ? 'us' : 'gb'; })();
+// Which country's prices the page opens on: the US. US and UK at the example changes it. Nothing's worked out about the visitor, sent or kept.
+document.documentElement.dataset.in = 'us';
 document.documentElement.className = 'js'; setTimeout(() => { const r = document.documentElement; if (!/go|still/.test(r.className)) r.className = ''; }, 4000);</script>
 <style>
   /* PlayCord's front page, "One line", 22 December 2026. The gold line that draws the logo never stops: it runs
@@ -74,7 +72,7 @@ document.documentElement.className = 'js'; setTimeout(() => { const r = document
 
   /* The worked example: engine/test/websiteExample.test.ts, in the app's own repository, holds that the planner does what it says. */
   #example { padding: calc(10 * var(--u)) 0 calc(104 * var(--u)); } #example .in > * { margin-left: 26px; }
-  #example h2 { font-size: clamp(1.7rem, 7.6vw, 2.7rem); line-height: 1.15; text-wrap: balance; margin-bottom: 18px; } #example .gb + .us { margin-top: 0; } :root:not([data-in]) #example .us { margin-top: 56px; }
+  #example h2 { font-size: clamp(1.7rem, 7.6vw, 2.7rem); line-height: 1.15; text-wrap: balance; margin-bottom: 18px; } #example .us + .gb { margin-top: 0; } :root:not([data-in]) #example .gb { margin-top: 56px; }
   .switch { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid #362D28; border-radius: 99px; margin-bottom: 20px; } .switch button { min-width: 62px; min-height: 44px; border: 0; border-radius: 99px; background: none; color: var(--soft); font: 600 1rem/1 var(--plain); cursor: pointer; } .switch [aria-pressed="true"] { background: var(--gold); color: #0D090A; }
   .when { font: 600 1rem/1.3 var(--plain); color: var(--gold); margin: 20px 0 0; } .when.later { color: var(--soft); }
   .lp { display: grid; grid-template-columns: 76px 1fr auto; gap: 0 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid #2C2421; margin: 0; } .lp img { width: 76px; height: 76px; border-radius: 6px; } .lp b { display: block; font: 400 1.26rem/1.2 var(--book); letter-spacing: -.015em; } .lp span { display: block; color: var(--soft); font-size: 1rem; line-height: 1.35; } .lp i { font: 400 1.5rem/1 var(--book); }
@@ -82,7 +80,7 @@ document.documentElement.className = 'js'; setTimeout(() => { const r = document
 
   /* 3. The app's screen, held as the logo holds its record. */
   #app { padding: calc(56 * var(--u)) 0 calc(64 * var(--u)); } .hold { width: min(100% - 40px, 440px); margin: 0 auto; }
-  .up { overflow: hidden; margin: 0 3.5%; border: 2px solid #362D28; border-bottom: 0; border-radius: 26px 26px 0 0; } :root:not([data-in]) .up .us { display: none; } .up img { width: 100%; height: auto; }
+  .up { overflow: hidden; margin: 0 3.5%; border: 2px solid #362D28; border-bottom: 0; border-radius: 26px 26px 0 0; } :root:not([data-in]) .up .gb { display: none; } .up img { width: 100%; height: auto; }
   .pocket { position: relative; width: 104%; height: auto; margin: -25% -2% 0; overflow: visible; }
   .note { position: absolute; left: 11%; right: 10%; bottom: 11.5%; transform: rotate(-5.85deg); color: #17100E; font-size: min(5.1vw, 24px); line-height: 1.26; letter-spacing: -0.015em; text-align: center; text-wrap: balance; }
 
@@ -163,16 +161,7 @@ document.documentElement.className = 'js'; setTimeout(() => { const r = document
   </section>
   <section id="example"><svg class="ln" aria-hidden="true"><path/></svg><svg class="fix" viewBox="0 0 390 1808.2" preserveAspectRatio="none" aria-hidden="true"><path class="l" d="M26 0L26.0 1748.2A30.00 30.00 0 0 0 56.00 1778.19L334.0 1778.2A30.00 30.00 0 0 1 364.00 1808.19"/></svg>
     <div class="in">
-      <div class="switch" role="group" aria-label="Prices for"><button type="button" data-to="gb" aria-pressed="false">UK</button><button type="button" data-to="us" aria-pressed="false">US</button></div>
-      <div class="gb"><p class="when whose">In the UK</p><h2>£50 to spend this month. Which records come first?</h2>
-        <p class="when">This month</p>
-        <div class="lp"><img src="sleeve-molasses-and-matches.webp" width="96" height="96" loading="lazy" alt=""><p><b>Molasses &amp; Matches</b><span>Ruby Calloway</span><span>5 of your songs</span></p><i>£27</i></div>
-        <div class="lp"><img src="sleeve-saffron-quay.webp" width="96" height="96" loading="lazy" alt=""><p><b>Saffron Quay</b><span>Marlowe Finch</span><span>3 of your songs</span></p><i>£22</i></div>
-        <p class="when later">Can wait</p>
-        <div class="lp"><img src="sleeve-orchard-curfew.webp" width="96" height="96" loading="lazy" alt=""><p><b>Orchard Curfew</b><span>The Velvet Ferns</span><span>6 of your songs, 4 of them on a record you own</span></p><i>£31</i></div>
-        <p class="sum">Two records, eight more of your songs, £49.</p>
-        <p class="soft">Orchard Curfew has the most of your songs, but you already own four of the six, so it comes later. £1 is left over.</p>
-        <p class="soft made">An example with made-up records. Prices are with delivery.</p></div>
+      <div class="switch" role="group" aria-label="Prices for"><button type="button" data-to="us" aria-pressed="false">US</button><button type="button" data-to="gb" aria-pressed="false">UK</button></div>
       <div class="us"><p class="when whose">In the US</p><h2>$60 to spend this month. Which records come first?</h2>
         <p class="when">This month</p>
         <div class="lp"><img src="sleeve-molasses-and-matches.webp" width="96" height="96" loading="lazy" alt=""><p><b>Molasses &amp; Matches</b><span>Ruby Calloway</span><span>5 of your songs</span></p><i>$32</i></div>
@@ -182,6 +171,15 @@ document.documentElement.className = 'js'; setTimeout(() => { const r = document
         <p class="sum">Two records, eight more of your songs, $59 before sales tax.</p>
         <p class="soft">Orchard Curfew has the most of your songs, but you already own four of the six, so it comes later.</p>
         <p class="soft made">An example with made-up records. Prices are with shipping, before sales tax.</p></div>
+      <div class="gb"><p class="when whose">In the UK</p><h2>£50 to spend this month. Which records come first?</h2>
+        <p class="when">This month</p>
+        <div class="lp"><img src="sleeve-molasses-and-matches.webp" width="96" height="96" loading="lazy" alt=""><p><b>Molasses &amp; Matches</b><span>Ruby Calloway</span><span>5 of your songs</span></p><i>£27</i></div>
+        <div class="lp"><img src="sleeve-saffron-quay.webp" width="96" height="96" loading="lazy" alt=""><p><b>Saffron Quay</b><span>Marlowe Finch</span><span>3 of your songs</span></p><i>£22</i></div>
+        <p class="when later">Can wait</p>
+        <div class="lp"><img src="sleeve-orchard-curfew.webp" width="96" height="96" loading="lazy" alt=""><p><b>Orchard Curfew</b><span>The Velvet Ferns</span><span>6 of your songs, 4 of them on a record you own</span></p><i>£31</i></div>
+        <p class="sum">Two records, eight more of your songs, £49.</p>
+        <p class="soft">Orchard Curfew has the most of your songs, but you already own four of the six, so it comes later. £1 is left over.</p>
+        <p class="soft made">An example with made-up records. Prices are with delivery.</p></div>
     </div>
   </section>
   <section id="app"><svg class="ln" aria-hidden="true"><path/></svg><svg class="fix" viewBox="0 0 390 661.7" preserveAspectRatio="none" aria-hidden="true"><path class="l" d="M364 0L364.0 324.6C364.0 444.5 331.7 468.6 235.0 468.6C203.0 468.6 195.0 486.6 195.0 518.6L195.0 661.7"/></svg>
@@ -192,7 +190,7 @@ document.documentElement.className = 'js'; setTimeout(() => { const r = document
       <div><h2>Side A <span>Free, always</span></h2><ul><li>Your whole collection</li><li>Your buying plan, this month and next</li><li class="us"><span class="whose">In the US: </span>Live prices from online record stores</li><li>Your scores and every play</li><li>The Greatest, games, friends and album boards</li></ul></div>
       <div><h2>Side B <span>Membership</span></h2><ul><li>Your buying plan, every month</li><li class="gb"><span class="whose">In the UK: </span>Shop prices searched when you ask, using AI credit</li><li>Full listening report</li><li>Scan record sleeves</li><li>Find new pressings</li><li>Cost and value</li><li>Your year on vinyl</li></ul></div>
       <!-- What membership costs. The only place on the website that says so: check it against App Store Connect before it's changed, or put live. (Checked there 25 December 2026: monthly 2.99, yearly 19.99, the first year 14.99 paid up front from 20 December 2026 with no end date.) -->
-      <p class="price">Membership <strong class="gb"><span class="whose">UK: </span>£2.99 a month or £19.99 a year<small>New members pay £14.99 for their first year.</small></strong><strong class="us"><span class="whose">US: </span>$2.99 a month or $19.99 a year<small>New members pay $14.99 for their first year.</small></strong></p>
+      <p class="price">Membership <strong class="us"><span class="whose">US: </span>$2.99 a month or $19.99 a year<small>New members pay $14.99 for their first year.</small></strong><strong class="gb"><span class="whose">UK: </span>£2.99 a month or £19.99 a year<small>New members pay £14.99 for their first year.</small></strong></p>
     </div>
   </section>
   <section id="end"><svg class="ln" aria-hidden="true"><path/><circle id="press"/><path id="smile" pathLength="1"/></svg>
