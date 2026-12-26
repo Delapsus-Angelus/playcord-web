@@ -6,7 +6,7 @@
 <meta name="robots" content="index, nofollow">
 <link rel="canonical" href="https://playcord.app/">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SeQTrTdp9qygNT5OmgYLHkJoNf3iSfN1iG1vvNzTLIo=' 'sha256-N2707pjIeS2rOYZRwrUxi1iimAfghOxgK/06Nfo+qF4='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qC7LpAMgXDLO1dlTSfFUS5dapFuBA7uIPgUYP49KM+U=' 'sha256-N2707pjIeS2rOYZRwrUxi1iimAfghOxgK/06Nfo+qF4='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#0D090A">
 <title>PlayCord: know which record to buy next</title>
 <meta name="description" content="Turn what you play into records you’ll keep. PlayCord plans which record to buy next, from the songs you play, the records you own and your budget.">
@@ -24,8 +24,9 @@
 <link rel="icon" href="playcord-icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="playcord-icon-180.png">
 <script>
-// Which country's prices the page opens on: the US. US and UK at the example changes it. Nothing's worked out about the visitor, sent or kept.
-document.documentElement.dataset.in = 'us';
+// Which country's prices the page opens on: the US, and the UK where the visitor's own device keeps UK time. Worked out here, sent nowhere and not kept; US and UK at the example changes it.
+(() => { let zone = ''; try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch {}
+  document.documentElement.dataset.in = /^(Europe\/(London|Belfast|Jersey|Guernsey|Isle_of_Man)$|GB)/.test(zone) ? 'gb' : 'us'; })();
 document.documentElement.className = 'js'; setTimeout(() => { const r = document.documentElement; if (!/go|still/.test(r.className)) r.className = ''; }, 4000);</script>
 <style>
   /* PlayCord's front page, "One line", 22 December 2026. The gold line that draws the logo never stops: it runs
